@@ -48,7 +48,7 @@
 \newcommand{\alttext}[1]{}
 \newcommand{\colrule}{\midrule}
 \newcommand{\botrule}{\bottomrule}
-% \tbl{caption}{body}: caption above the table, body centred; a table wider
+% \tbl{caption}{body}: caption above the table, body centered; a table wider
 % than the text block is scaled down to fit (layout only).
 \long\def\tbl#1#2{\caption{#1}\par\centering{\footnotesize\adjustbox{max width=\linewidth}{#2}\par}}
 \newenvironment{tabnote}{%
@@ -449,7 +449,7 @@ level, with the undershoot and the resulting staleness interval marked.}
 \end{figure}
 
 \begin{table}[b]
-\tbl{Time-changed factor constructions. ``Markov'' refers to the time-changed
+\tbl{Time-changed factor constructions. `Markov' refers to the time-changed
 process in calendar time.}
 {\begin{tabular}{@{}llccc@{}}
 \toprule
@@ -711,7 +711,7 @@ a substitution that annihilates the logarithm at the ridge, moves the ratios to
 \potDiagSplitLo{}--\potDiagSplitHi{} (median \potDiagSplitMedian{}); see
 Figure~\ref{fig:potential}, right.
 
-The diagonal discrepancy is therefore a quadrature artefact, not an error in
+The diagonal discrepancy is therefore a quadrature artifact, not an error in
 \eqref{eq:potential}.
 
 \begin{figure}[t]
@@ -725,7 +725,7 @@ On the diagonal, plain tensor quadrature fails; splitting the cell along the
 ridge repairs it.}
 \label{fig:potential}
 \alttext{Left panel: values rising linearly as the diagonal offset falls by
-decades. Right panel: three box plots, the first and third centred on one and
+decades. Right panel: three box plots, the first and third centered on one and
 the middle one biased low.}
 \end{figure}
 
@@ -860,7 +860,7 @@ Proposition~\ref{prop:beta} says the marginals themselves are untouched by it.
 \begin{table}[t]
 \tbl{The differential identity \eqref{eq:local} and its tensorization
 \eqref{eq:tensor}, at $\alpha=1/2$, $a_1=a_2=1$, $t=1$. $M'(t)$ is estimated by
-a central difference on common random paths; ``size-biased'' is the right-hand
+a central difference on common random paths; `size-biased' is the right-hand
 side of \eqref{eq:local}.}
 {\input{tab_evolution}}
 \label{tab:evolution}
@@ -1003,7 +1003,7 @@ Grid ranges and the classification rule are in \ref{app:numerics}.
 frequency, so the shape carries no identifying information about the staleness
 mechanism.}
 \label{fig:correlation}
-\alttext{Bar chart with four bars of comparable height labelled rising,
+\alttext{Bar chart with four bars of comparable height labeled rising,
 falling, hump and dip, plus a negligible flat category.}
 \end{figure}
 
@@ -1052,7 +1052,7 @@ only through $x=\Delta/t$. Moreover $0<\eta_{ih}(x)<1$ for every $x>0$.
 \end{proposition}
 
 The factor $\eta_{ih}$ is an Epps effect: the measured correlation is the
-efficient one shrunk towards zero. Because $\eta_{ih}$ depends on $\Delta/t$,
+efficient one shrunk toward zero. Because $\eta_{ih}$ depends on $\Delta/t$,
 the correlation over a \emph{fixed} return horizon depends on the time $t$
 elapsed since the clocks were started, and it does so for every $t$, not only
 in a transient. If the clocks start at the market open, this is a statement
@@ -1420,7 +1420,7 @@ dashed reference at one.}
 \end{figure}
 
 \begin{table}[p]
-\tbl{Binance spot, one UTC day. ``fill'', ``order'' and ``adj.'' are Hill
+\tbl{Binance spot, one UTC day. `fill', `order' and `adj.' are Hill
 indices at fill level, order level and after diurnal adjustment; CSN $p$ is the
 Clauset--Shalizi--Newman goodness-of-fit $p$-value for the order-level series.}
 {\small\input{tab_crypto}}
@@ -1428,8 +1428,8 @@ Clauset--Shalizi--Newman goodness-of-fit $p$-value for the order-level series.}
 \end{table}
 
 \begin{table}[p]
-\tbl{HOSE, one continuous morning session. ``print'' counts every print,
-``second'' merges prints sharing a timestamp, ``adj.'' additionally removes the
+\tbl{HOSE, one continuous morning session. `print' counts every print,
+`second' merges prints sharing a timestamp, `adj.' additionally removes the
 intraday activity profile.}
 {\small\input{tab_hose}}
 \label{tab:hose}
@@ -1460,8 +1460,8 @@ confidence intervals come from a block bootstrap over whole strata,
 \jsNboot{} replications.
 
 \begin{table}[t]
-\tbl{Co-trading dependence between assets. ``Crude'' pools all bins;
-``M--H'' stratifies by time of day. The last two columns give the share of
+\tbl{Co-trading dependence between assets. `Crude' pools all bins;
+`M--H' stratifies by time of day. The last two columns give the share of
 pairs with an odds ratio above one, and the share whose bootstrap interval
 excludes one.}
 {\input{tab_jointstale}}
@@ -1548,7 +1548,7 @@ origin gives the model its largest values; moving the Binance origin earlier
 only lowers them. The interval starting at the origin, where neither asset has
 yet traded, is excluded from the data, as are HOSE opening-auction prints. The
 model values in Table~\ref{tab:eppsdata} include it at the value $\eta^\infty$,
-which again favours the model. We evaluate the model at $\alpha=1/2$ with
+which again favors the model. We evaluate the model at $\alpha=1/2$ with
 loadings $a=0$ and $a=2$. HOSE timestamps are recorded to the second, and
 \eppsTieShareHos{} of consecutive HOSE trades (median across symbols) share a
 timestamp; Binance records milliseconds. Rounding moves each endpoint by under a
@@ -1576,13 +1576,13 @@ limit found in the simulations of Section~\ref{sec:async} (dotted). (c) The
 $0.2$: median realized correlation and median $\hat\eta$, each relative to its
 value at $\Delta=300$ s.}
 \label{fig:eppsdata}
-\alttext{Panels (a) and (b): data curves rising towards one, far above two low
+\alttext{Panels (a) and (b): data curves rising toward one, far above two low
 model curves and crossing the dotted line at long horizons. Panel (c): two
 increasing curves close to each other.}
 \end{figure}
 
 Table~\ref{tab:eppsdata} and Figure~\ref{fig:eppsdata} give the result. In
-both markets $\hat\eta$ rises towards one: the median is \eppsCryEtaHalfHour{}
+both markets $\hat\eta$ rises toward one: the median is \eppsCryEtaHalfHour{}
 at thirty minutes on Binance and \eppsHosEtaTenMin{} at ten minutes on HOSE,
 where the pooled model value is at most \eppsCryModelHalfHour{} and
 \eppsHosModelTenMin. At those horizons \eppsHosShareAboveCeilTenMin{} of HOSE
@@ -1634,7 +1634,7 @@ observed median.}
 \label{tab:eppscs}
 \end{table}
 
-The ageing effect has the predicted sign but not the predicted size. On HOSE,
+The aging effect has the predicted sign but not the predicted size. On HOSE,
 at $\Delta=30$ s, the median $\hat\eta$ falls from \eppsAgeEarlyThirtyS{} in
 the first half of the session to \eppsAgeLateThirtyS{} in the second; the
 median pairwise change is \eppsAgeDiffThirtyS, and it is negative for
@@ -1644,7 +1644,7 @@ $a=1$ predicts a fall from \eppsAgeModelEarlyThirtyS{} to
 \eppsAgeModelLateThirtyS. Across $\Delta=10$, $30$ and $60$ s the data fall by
 \eppsAgeRelDataLo--\eppsAgeRelDataHi{} of their early level and the model by
 \eppsAgeRelModelLo--\eppsAgeRelModelHi, and the model's absolute fall is
-larger at all three horizons. One session cannot separate ageing from other
+larger at all three horizons. One session cannot separate aging from other
 intraday changes in trading, and the change in activity between the halves
 differs across symbols, so we report this as an observation only.
 
@@ -1797,7 +1797,7 @@ burstiness?
 
 Three conclusions for the wider program.
 
-First, rough or long-memory volatility and staleness need not be modelled with
+First, rough or long-memory volatility and staleness need not be modeled with
 the same mathematics. Rough volatility is supported by a broad body of evidence
 \citep{gat18}. Infinite-mean inter-trade durations are not supported by the
 data examined here, where they appear only at fill level and before the diurnal
@@ -1880,7 +1880,7 @@ problem we would work on next.
 \subsection*{Proof of Proposition~\ref{prop:asyncrep}}
 
 Conditionally on the clocks, $P_i(t+\Delta)-P_i(t)=\sigma_iW_i(I_i)+\beta_iW_0(I_i)$,
-where $W(I)$ denotes the increment of $W$ over $I$. These are centred Gaussian
+where $W(I)$ denotes the increment of $W$ over $I$. These are centered Gaussian
 with conditional variance $(\sigma_i^2+\beta_i^2)|I_i|$ and conditional
 covariance $\beta_i\beta_h|I_i\cap I_h|$, since $W_0$ is shared and
 $W_i,W_h$ are independent. The conditional means vanish, so the unconditional
