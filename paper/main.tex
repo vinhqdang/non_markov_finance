@@ -239,7 +239,7 @@ at its own last-trade time, the return correlation equals the efficient
 correlation times an attenuation factor $\eta_{ih}(\Delta/t)$ that depends on
 the return horizon $\Delta$ only relative to the time $t$ since the clocks
 started (Proposition~\ref{prop:asyncrep}). We prove that as $\Delta\to\infty$
-the factor tends to $\E[U_i\wedge U_h]/\alpha<1$, where $(U_i,U_h)$ are the
+the factor tends to $\E[V_i\wedge V_h]/\alpha<1$, where $(V_i,V_h)$ are the
 normalized undershoots, and give this limit exactly in terms of the bivariate
 potential measure (Theorem~\ref{thm:etainf}); for independent clocks at
 $\alpha=1/2$ it equals $1-4/\pi^2$. The measured correlation therefore never
@@ -281,9 +281,12 @@ jumps of the clocks -- the representation of simultaneous staleness and the
 non-product joint law -- extend to clocks with any L\'evy tail, although their
 explicit form here uses the stable case. The persistence of the Epps
 attenuation is the opposite case: Theorem~\ref{thm:etainf} and
-Proposition~\ref{prop:finitemean} together show that it is a consequence of the
-infinite mean, so it offers a test of $\alpha<1$ through correlations rather
-than through tail estimation. Results that use exact
+Proposition~\ref{prop:finitemean} contrast stable clocks, for which it
+persists, with finite-mean clocks, for which it vanishes. Because the efficient
+correlation is not observed, only the shape of the attenuation in $(t,\Delta)$
+can be confronted with data, under the maintained hypothesis of a single
+efficient price; this offers a route to $\alpha<1$ through correlations rather
+than tail estimation, which we leave to future work. Results that use exact
 self-similarity -- the Beta marginal law, the $t$-free mixing measure and the
 differential identity -- require $\alpha<1$ and fail when durations have a
 finite mean.
@@ -785,13 +788,15 @@ whereas by \eqref{eq:beta} the product of the two marginal probabilities is
 asymptotic to $\big(\sin(\pi\alpha)/(\pi\alpha)\big)^2\varepsilon^{2\alpha}$.
 Hence $\mu_\alpha$ is not a product measure, and the identity obtained by
 replacing $\mu_\alpha$ in \eqref{eq:local} with the product of its marginals --
-the tensorization of the one-clock identity -- is incorrect.
+the tensorization of the one-clock identity -- is not implied by the one-clock
+identity.
 \end{proposition}
 
 The mechanism is the one behind Proposition~\ref{prop:atom}: a single large jump
 of $Z$ taken while both clocks are still below $\varepsilon t$ makes both
 undershoots small at once (proof in \ref{app:proofs}). The quantitative
-content is in the last column of Table~\ref{tab:evolution}. Because the marginals are exactly
+content is in the last column of Table~\ref{tab:evolution}, which shows that
+the tensorized identity is in fact violated. Because the marginals are exactly
 $\Bet(\alpha,1-\alpha)$, the tensorized prediction is entirely classical,
 \begin{equation}
 -\sum_j \kappa_j\, \alpha\, \Fone(\alpha+1;2;-\kappa_j t)
@@ -971,22 +976,24 @@ the clock vector of Definition~\ref{def:clock}. The \emph{asynchronously
 sampled} log-prices are
 \begin{equation}
 P_i(t) = \sigma_i W_i\big(H_i(t)\big) + \beta_i W_0\big(H_i(t)\big),
-\qquad \sigma_i\ge0,\ \beta_i\in\R .
+\qquad \sigma_i\ge0,\ \beta_i\in\R,\ \sigma_i^2+\beta_i^2>0 .
 \label{eq:async}
 \end{equation}
-The \emph{efficient correlation} of assets $i$ and $h$ is
-$c_{ih}:=\beta_i\beta_h\big/\sqrt{(\sigma_i^2+\beta_i^2)(\sigma_h^2+\beta_h^2)}$,
+The \emph{efficient correlation} of assets $i\ne h$ is
+$\bar\rho_{ih}:=\beta_i\beta_h\big/\sqrt{(\sigma_i^2+\beta_i^2)(\sigma_h^2+\beta_h^2)}$,
 the correlation of $P_i$ and $P_h$ when $H_i(t)=H_h(t)=t$.
 \end{definition}
 
 For $0<t<T$ write $I_j:=(H_j(t),H_j(T)]$ for the calendar interval over which
 asset $j$'s return on $[t,T]$ actually accrues, and $\rho_{ih}(t,\Delta)$ for
-the correlation of the returns of assets $i$ and $h$ over $[t,t+\Delta]$.
+the correlation of the returns of assets $i\ne h$ over $[t,t+\Delta]$; the
+symbol now carries the starting time $t$, which the flat term structure of
+Section~\ref{sec:corr} did not need.
 
 \begin{proposition}\label{prop:asyncrep}
-Under Assumption~\ref{ass:equal}, for $t,\Delta>0$,
+Let all indices equal $\alpha\in(0,1)$ and $a_i,a_h\ge0$. For $i\ne h$ and $t,\Delta>0$,
 \begin{equation}
-\rho_{ih}(t,\Delta) = c_{ih}\,\eta_{ih}(\Delta/t),
+\rho_{ih}(t,\Delta) = \bar\rho_{ih}\,\eta_{ih}(\Delta/t),
 \qquad
 \eta_{ih}(x) := \frac{\E\,|I_i\cap I_h|}{\alpha\,\Delta}\Big|_{\Delta=xt},
 \label{eq:asyncrep}
@@ -995,47 +1002,51 @@ where $|\cdot|$ is Lebesgue measure and $\eta_{ih}$ depends on $(t,\Delta)$
 only through $x=\Delta/t$. Moreover $0<\eta_{ih}(x)<1$ for every $x>0$.
 \end{proposition}
 
-Two consequences are immediate. The staleness attenuation $\eta_{ih}$ is an
-Epps effect: the measured correlation is the efficient one multiplied by a
-factor below one. And because $\eta_{ih}$ depends on $\Delta/t$, the
-correlation over a \emph{fixed} return horizon changes with the time $t$ elapsed
-since the clocks were started. With the clock started at the market open, the
-model therefore predicts that correlations measured over the same horizon drift
-through the trading session -- an ageing effect that has no counterpart for
-clocks with a finite mean, whose staleness reaches a stationary regime.
+The factor $\eta_{ih}$ is an Epps effect: the measured correlation is the
+efficient one shrunk towards zero. Because $\eta_{ih}$ depends on $\Delta/t$,
+the correlation over a \emph{fixed} return horizon depends on the time $t$
+elapsed since the clocks were started, and it does so for every $t$, not only
+in a transient. If the clocks start at the market open, this is a statement
+about how correlations measured over a fixed horizon evolve through a trading
+session; the numerics below indicate that $\eta_{ih}$ increases in $x$, so they
+fall.
 
 \subsection{The long-horizon limit}
 
-Let $(U_i,U_h)$ denote the $(i,h)$ marginal of the mixing measure $\mu_\alpha$
-of Proposition~\ref{prop:selfsim}, so $U_j\eqd H_j(1)\sim\Bet(\alpha,1-\alpha)$,
+Let $(V_i,V_h)$ denote the $(i,h)$ marginal of the mixing measure $\mu_\alpha$
+of Proposition~\ref{prop:selfsim}, so $V_j\eqd H_j(1)\sim\Bet(\alpha,1-\alpha)$,
 and let $F$ be the $\Bet(\alpha,1-\alpha)$ distribution function.
 
 \begin{theorem}\label{thm:etainf}
-Under Assumption~\ref{ass:equal},
+Let all indices equal $\alpha\in(0,1)$, $a_i,a_h\ge0$ and $i\ne h$. Then
 \begin{equation}
 \lim_{x\to\infty}\eta_{ih}(x) = \eta^{\infty}_{ih}
-:= \frac{\E[U_i\wedge U_h]}{\alpha}
+:= \frac{\E[V_i\wedge V_h]}{\alpha}
 = \frac{2\alpha-1+\int_0^1 G_{ih}(s)\,ds}{\alpha}\ \in(0,1),
 \label{eq:etainf}
 \end{equation}
-where $G_{ih}(s):=\PP[U_i\le s,\,U_h\le s]$ is given, for $s\in(0,1)$, by
+where $G_{ih}(s):=\PP[V_i\le s,\,V_h\le s]$ is given, for $s\in(0,1)$, by
 \begin{equation}
 G_{ih}(s) = \int_{[0,s]^2}\Big[
 \bar\Pi_\alpha\Big(\tfrac{1-x}{a_i}\vee\tfrac{1-y}{a_h}\Big)
-+\Lambda_{ih}(x,y)+\Lambda_{hi}(y,x)\Big]\,U_{ih}(dx,dy),
++\Lambda_{ih}(x,y;s)+\Lambda_{hi}(y,x;s)\Big]\,U_{ih}(dx,dy),
 \label{eq:Gih}
 \end{equation}
 with $U_{ih}$ the bivariate potential measure of Theorem~\ref{thm:atomformula}
 and
 \begin{equation}
-\Lambda_{ih}(x,y) := \bar\Pi_\alpha(1-x)\,F\Big(\frac{s-y}{1-y}\Big)
+\Lambda_{ih}(x,y;s) := \bar\Pi_\alpha(1-x)\,F\Big(\frac{s-y}{1-y}\Big)
 + \int_{\frac{1-x}{a_i}}^{\frac{s-y}{a_h}}
 F\Big(\frac{s-y-a_h\zeta}{1-y-a_h\zeta}\Big)\,\Pi_\alpha(d\zeta),
 \label{eq:Lambda}
 \end{equation}
-the integral being zero when its upper limit does not exceed the lower.
-Consequently $\lim_{\Delta\to\infty}\rho_{ih}(t,\Delta)=c_{ih}\,\eta^\infty_{ih}<c_{ih}$
-for every $t>0$.
+with the convention $1/0=\infty$ and $\bar\Pi_\alpha(\infty)=0$, the integral
+being zero when its upper limit does not exceed the lower (in particular when
+$a_h=0$), and $\Lambda_{hi}$ obtained from $\Lambda_{ih}$ by
+exchanging the roles of $i$ and $h$, including $a_i\leftrightarrow a_h$.
+Consequently $\lim_{\Delta\to\infty}\rho_{ih}(t,\Delta)=\bar\rho_{ih}\,\eta^\infty_{ih}$
+for every $t>0$, and $|\bar\rho_{ih}|\eta^\infty_{ih}<|\bar\rho_{ih}|$ whenever
+$\bar\rho_{ih}\ne0$.
 \end{theorem}
 
 The three terms in \eqref{eq:Gih} correspond to the three ways both clocks can
@@ -1056,8 +1067,9 @@ in closed form:
 \approx \asyncEtaInfIndep .
 \label{eq:etaindep}
 \end{equation}
-With a common shock the joint law of $(U_i,U_h)$ puts more mass near the
-diagonal, $G_{ih}$ rises above $F^2$, and the attenuation is smaller.
+With a common shock, numerically, $G_{ih}$ exceeds $F^2$ and
+$\eta^\infty_{ih}$ increases with the loading (Table~\ref{tab:async}); we have
+not proved this monotonicity.
 
 \begin{remark}[the common shock in second moments]\label{rem:asyncident}
 Proposition~\ref{prop:beta} says the loadings $a_j$ leave every marginal
@@ -1065,7 +1077,10 @@ staleness distribution unchanged, and Proposition~\ref{prop:rhoflat} says they
 leave no trace in the correlation term structure of
 specification~\eqref{eq:twofactor}. Under asynchronous sampling they do: through
 $G_{ih}$, the long-horizon attenuation $\eta^\infty_{ih}$ depends on $a_i,a_h$
-and on nothing else but $\alpha$.
+and on nothing else but $\alpha$. Since $\rho_{ih}=\bar\rho_{ih}\eta_{ih}$ and
+$\bar\rho_{ih}$ is not observed, what the data can identify is the shape of
+$\eta_{ih}$, for instance ratios $\rho_{ih}(t,\Delta)/\rho_{ih}(t,\Delta')$,
+not its level.
 \end{remark}
 
 \subsection{Finite-mean clocks: the Epps effect disappears}
@@ -1079,15 +1094,16 @@ components are not identically zero and have finite means, and define $P_i,P_h$
 by \eqref{eq:async} with $H_j$ the corresponding undershoots. Then for every
 $t>0$,
 \begin{equation}
-\lim_{\Delta\to\infty}\rho_{ih}(t,\Delta)=c_{ih}.
+\lim_{\Delta\to\infty}\rho_{ih}(t,\Delta)=\bar\rho_{ih}.
 \end{equation}
 \end{proposition}
 
 The proof rests on the fact that, for a finite mean, the age $T-H_j(T)$ is
 $o(T)$ almost surely, so the two accrual intervals $I_i$ and $I_h$ differ only
-at their ends. In the stable case the age is a fixed fraction of $T$, and the
-ends never become negligible. Section~\ref{sec:empirics} shows that the
-duration data favour a finite mean; Proposition~\ref{prop:finitemean} says what
+at their ends. In the stable case the age $T-H_j(T)$ is of order $T$, with a
+nondegenerate Beta law after division by $T$, and the ends never become
+negligible. The duration data of Section~\ref{sec:empirics}, one day per
+market, suggest a finite mean; Proposition~\ref{prop:finitemean} says what
 that implies for correlations: the classical Epps effect, which disappears at
 long horizons, rather than the persistent attenuation of
 Theorem~\ref{thm:etainf}.
@@ -1097,23 +1113,25 @@ Theorem~\ref{thm:etainf}.
 Table~\ref{tab:async} compares \eqref{eq:etainf}, evaluated with the
 closed-form potential density of Theorem~\ref{thm:potential}, with exact
 simulation at $\alpha=1/2$, \asyncNPathsHalf{} paths per loading. Across five
-loadings and five values of $s$, the distribution function \eqref{eq:Gih}
+positive loadings and five values of $s$, the distribution function \eqref{eq:Gih}
 agrees with simulation to within \asyncMaxZ{} standard errors, and
 $\eta^\infty_{ih}$ to within the figures in the last column; at $a=0$ the
 closed form $1-4/\pi^2=\asyncEtaInfIndep$ is reproduced as
-\asyncEtaInfIndepMC. The attenuation decreases with the loading, from
+\asyncEtaInfIndepMC. The limit $\eta^\infty$ increases with the loading, from
 \asyncEtaInfIndep{} for independent clocks to \asyncEtaInfOne{} at $a=1$. It
-also decreases with the index: at $a=1$, $\eta^\infty$ rises from
+also increases with the index: in simulation at $a=1$ it rises from
 \asyncEtaInfAlphaLo{} at $\alpha=\asyncAlphaLo$ to \asyncEtaInfAlphaHi{} at
-$\alpha=\asyncAlphaHi$, and the independent-clock formula matches simulation to
-within \asyncIdxIndepMaxZ{} standard errors over the same range.
+$\alpha=\asyncAlphaHi$. Theorem~\ref{thm:potential} covers only $\alpha=1/2$,
+so for $a>0$ these values are simulation only; for $a=0$ the formula
+\eqref{eq:etainf} with $G=F^2$ matches simulation to within
+\asyncIdxIndepMaxZ{} standard errors over the same range of $\alpha$.
 
 Figure~\ref{fig:epps}(a) shows the whole function $x\mapsto\eta_{ih}(x)$.
 At $a=1$ it rises from \asyncTermEtaSmallX{} at $x=10^{-3}$ to
 \asyncTermEtaLargeX{} at $x=10^{3}$, against the limit \asyncEtaInfOne{} of
 Theorem~\ref{thm:etainf}. In every case it is increasing in $x$, and for
-$x\ge10^{-2}$ increasing in the loading. Two features are visible that the
-theorem does not cover: the correlation vanishes at short horizons, which is
+$x\ge10^{-2}$ increasing in the loading. Two further features are visible that
+we have shown only numerically: the correlation vanishes at short horizons, which is
 the classical Epps effect, and, since $\eta_{ih}$ increases in $x=\Delta/t$,
 the correlation over a fixed horizon $\Delta$ \emph{falls} as the time $t$
 since the start of the clocks grows. Panel (b) shows the contrast of
@@ -1655,17 +1673,36 @@ covariance $\beta_i\beta_h|I_i\cap I_h|$, since $W_0$ is shared and
 $W_i,W_h$ are independent. The conditional means vanish, so the unconditional
 moments are the expectations of these quantities. By
 Proposition~\ref{prop:beta}, $\E[H_j(t)]=\alpha t$, so
-$\E|I_j|=\alpha\Delta$, which gives \eqref{eq:asyncrep}. By
-Proposition~\ref{prop:selfsim} the vector $(H_i(t),H_i(T),H_h(t),H_h(T))$
-scales jointly with $(t,T)$, so $\E|I_i\cap I_h|/\Delta$ depends only on
-$\Delta/t$. Finally, $|I_i\cap I_h|\le|I_i|$, and the inequality is strict
-on the event that the range of $S_i$ meets $(t,T]$ while that of $S_h$ does
-not (for instance because a jump of $X_h$ straddles $[t,T]$), which has positive
-probability; hence $\E|I_i\cap I_h|<\E|I_i|=\alpha\Delta$ and $\eta_{ih}<1$.
-With positive probability neither $S_i$ nor $S_h$ has a jump larger than
-$\Delta$ before crossing $T$; then both ranges meet $(t,T]$, so
-$H_i(T)\wedge H_h(T)>t\ge H_i(t)\vee H_h(t)$ and $|I_i\cap I_h|>0$. Hence
-$\eta_{ih}>0$. \qed
+$\E|I_j|=\alpha\Delta$, which gives \eqref{eq:asyncrep}. The proof of
+Proposition~\ref{prop:selfsim} gives the scaling at the level of processes,
+$(H_j(c\,\cdot))_{j}\eqd c\,(H_j(\cdot))_{j}$; hence
+$(H_i(t),H_i(T),H_h(t),H_h(T))$ scales jointly with $(t,T)$, and
+$\E|I_i\cap I_h|/\Delta$ depends only on $\Delta/t$.
+
+\emph{$\eta_{ih}<1$.} Since $|I_i\cap I_h|\le|I_i|$ and $\E|I_i|=\alpha\Delta$,
+it suffices that $|I_h|=0<|I_i|$ with positive probability. Remove from $X_h$
+its jumps larger than $T$, call the remainder $X_h'$, and let $\tau_*$ be the
+first time $X_h$ makes such a jump; $\tau_*$ is exponential and independent of
+$(X_i,X_h',Z)$. Since these processes start at zero and are right-continuous,
+the event $A:=\{X_h'(\tau_*)+a_hZ(\tau_*)<t,\ S_i(\tau_*)<t\}$ has positive
+probability. On $A$, $S_h$ jumps from below $t$ to above $T$ at $\tau_*$, so its
+range misses $(t,T]$ and $I_h=\emptyset$. By the strong Markov property at the
+stopping time $\tau_*$, $S_i$ restarted from $y=S_i(\tau_*)<t$ is an
+$\alpha$-stable subordinator independent of $\mathcal F_{\tau_*}$, and by
+Proposition~\ref{prop:beta} its range meets $(t,T]$ with conditional
+probability $1-F\big((t-y)/(T-y)\big)>0$, in which case $|I_i|>0$.
+
+\emph{$\eta_{ih}>0$.} Let $\delta:=\Delta/(1+a_i+a_h)$ and let $X_i^\delta,
+X_h^\delta,Z^\delta$ be the processes with their jumps larger than $\delta$
+removed. For $M>0$ the event $E_M$ that none of $X_i,X_h,Z$ has a jump larger
+than $\delta$ on $[0,M]$ has probability $e^{-3M\bar\Pi_\alpha(\delta)}>0$ and
+is independent of $(X_i^\delta,X_h^\delta,Z^\delta)$. Since
+$S_j^\delta:=X_j^\delta+a_jZ^\delta\to\infty$, we can choose $M$ with
+$\PP[S_i^\delta(M)>T,\ S_h^\delta(M)>T]>0$. On the intersection of the two
+events both clocks cross $T$ before $M$ with all jumps smaller than $\Delta$,
+so the gap of each range containing $t$ ends before $T$, both ranges meet
+$(t,T]$, and $H_i(T)\wedge H_h(T)>t\ge H_i(t)\vee H_h(t)$; hence
+$|I_i\cap I_h|>0$. \qed
 
 \subsection*{Proof of Theorem~\ref{thm:etainf}}
 
@@ -1675,14 +1712,15 @@ $0\le H_j(\varepsilon)\le\varepsilon$,
 \begin{equation}
 \big|\,|I_i\cap I_h|-H_i(1)\wedge H_h(1)\,\big|\le\varepsilon,
 \end{equation}
-so $\E|I_i\cap I_h|\to\E[U_i\wedge U_h]$, while $\alpha\Delta\to\alpha$. The
+so $\E|I_i\cap I_h|\to\E[V_i\wedge V_h]$, while $\alpha\Delta\to\alpha$. The
 second expression in \eqref{eq:etainf} follows from
-$\E[U_i\wedge U_h]=\int_0^1\PP[U_i>s,U_h>s]\,ds$, inclusion--exclusion, and
-$\int_0^1(1-F)=\E U_j=\alpha$.
+$\E[V_i\wedge V_h]=\int_0^1\PP[V_i>s,V_h>s]\,ds$, inclusion--exclusion, and
+$\int_0^1(1-F)=\E V_j=\alpha$.
 
 For \eqref{eq:Gih}, note that $\{H_j(1)\le s\}$ is the event that the range of
-$S_j$ does not meet $(s,1]$, i.e. that $S_j$ crosses level one by a jump from a
-pre-jump position at most $s$. Split according to whether
+$S_j$ does not meet $(s,1]$. Since $S_j$ is a pure-jump subordinator with zero
+drift it does not creep, so $S_j(L_j(1))>1$ almost surely and this is the event
+that $S_j$ crosses level one by a jump from a pre-jump position at most $s$. Split according to whether
 $L_i(1)=L_h(1)$, $L_i(1)<L_h(1)$ or $L_i(1)>L_h(1)$.
 
 \emph{Common crossing.} This requires a jump of $Z$ at a time $u$ with
@@ -1690,25 +1728,41 @@ $S_i(u-)=x\le s$, $S_h(u-)=y\le s$ and $\zeta=\Delta Z(u)$ exceeding both
 $(1-x)/a_i$ and $(1-y)/a_h$. The compensation formula, exactly as in the proof
 of Theorem~\ref{thm:atomformula}, gives the first term of \eqref{eq:Gih}.
 
-\emph{Clock $i$ first.} At the crossing time $u=L_i(1)$ we need
-$S_i(u-)=x\le s$, $S_h(u-)=y\le s$, a jump carrying $S_i$ above one, and
-$S_h(u)\le s$; after $u$, the range of $S_h$ must not meet $(s,1]$. The jump is
-either a jump $\xi>1-x$ of $X_i$, which leaves $S_h(u)=y$, or a jump $\zeta$ of
-$Z$ with $a_i\zeta>1-x$ and $y+a_h\zeta\le s$. By the strong Markov property at
-$u$, $(S_h(u+r)-S_h(u))_{r\ge0}$ is independent of $\mathcal F_u$ and is a
-stable subordinator of index $\alpha$; by Proposition~\ref{prop:beta} and scale
-invariance, the probability that its range, shifted to start at
-$y'=S_h(u)\le s$, avoids $(s,1]$ equals
-$\PP[H(1-y')\le s-y']=F\big((s-y')/(1-y')\big)$. The compensation formula
-applied to the Poisson point processes of jumps of $X_i$ and of $Z$, with this
-conditional probability as the post-jump functional, gives
-$\int_{[0,s]^2}\Lambda_{ih}\,dU_{ih}$. The case $L_h(1)<L_i(1)$ is symmetric.
+\emph{Clock $i$ first.} Let $u=L_i(1)$, a stopping time for the filtration
+of $(X_i,X_h,Z)$. The event requires $S_i(u-)=x\le s$, $S_h(u-)=y\le s$,
+$S_h(u)\le s$, and that after $u$ the range of $S_h$ does not meet $(s,1]$.
+\emph{Step 1.} By the strong Markov property of the L\'evy process
+$(X_i,X_h,Z)$ at $u$, its increments after $u$ are independent of
+$\mathcal F_u$, which contains $S_h(u)$. The increment process
+$(S_h(u+r)-S_h(u))_{r\ge0}$ is a stable subordinator of index $\alpha$, and by
+Proposition~\ref{prop:beta} and scale invariance its range, started from
+$y'=S_h(u)\le s$, avoids $(s,1]$ with probability
+$\phi_s(y'):=\PP[H(1-y')\le s-y']=F\big((s-y')/(1-y')\big)$. Hence the
+probability of the case equals
+$\E\big[\ind\{S_i(u-)\le s,\,S_h(u-)\le s,\,S_h(u)\le s,\,L_i(1)<L_h(1)\}\,
+\phi_s(S_h(u))\big]$.
+\emph{Step 2.} The crossing jump at $u$ is either a jump $\xi>1-x$ of $X_i$,
+which leaves $S_h(u)=y$, or a jump $\zeta$ of $Z$ with $a_i\zeta>1-x$ and
+$y+a_h\zeta\le s$ (if $y+a_h\zeta>1$ the crossing is common, and if
+$y+a_h\zeta\in(s,1]$ the event fails). The expectation in Step 1 is a sum over
+the jumps of $X_i$ and $Z$ of a function of the pre-jump state, which is
+predictable, and of the jump size. The compensation formula applied to these
+two Poisson point processes gives $\int_{[0,s]^2}\Lambda_{ih}\,dU_{ih}$. The
+case $L_h(1)<L_i(1)$ is symmetric.
 
-Finally, $\eta^\infty_{ih}<1$ because $\E[U_i\wedge U_h]<\E U_i=\alpha$ as soon
-as $\PP[U_h<U_i]>0$, which holds: with positive probability the first jump
-of size larger than one among $X_i,X_h,Z$ is a jump of $X_h$, at an operational
-time $u$ at which $S_h(u-)<S_i(u-)$; then $U_h=S_h(u-)<S_i(u-)\le U_i$. And
-$\eta^\infty_{ih}>0$ since $U_i\wedge U_h>0$ almost surely. \qed
+Finally, $\eta^\infty_{ih}<1$ because $\E[V_i\wedge V_h]<\E V_i=\alpha$ as soon
+as $\PP[V_h<V_i]>0$. To see this, remove from $X_h$ its jumps larger than one,
+call the remainder $X_h'$, and let $\tau_*$ be the first time $X_h$ makes such
+a jump; $\tau_*$ is exponential and independent of $(X_i,X_h',Z)$. As
+$v\downarrow0$, $v^{-1/\alpha}(X_i(v),X_h'(v),Z(v))$ converges in law to three
+independent positive $\alpha$-stable variables $(Y_1,Y_2,Y_3)$, and
+$\PP[Y_1>Y_2+|a_h-a_i|Y_3]>0$. Hence the set of $v$ at which
+$X_h'(v)+a_hZ(v)<S_i(v)<1$ has positive Lebesgue measure with positive
+probability, and by independence $\tau_*$ falls in it with positive probability.
+On that event $S_h$ has not reached one before $\tau_*$ and crosses at
+$\tau_*$, so $V_h=S_h(\tau_*-)$, while $S_i(\tau_*)<1$ gives
+$V_i=H_i(1)\ge S_i(\tau_*)>V_h$. Lastly $\eta^\infty_{ih}>0$ since
+$V_i\wedge V_h>0$ almost surely. \qed
 
 \subsection*{Proof of Proposition~\ref{prop:finitemean}}
 
@@ -1727,7 +1781,7 @@ because $\min(H_i(T),H_h(T))\ge T-A_i(T)-A_h(T)$ and
 $\max(H_i(t),H_h(t))\le t$. Dividing by $T$ and taking expectations, each of
 $\E|I_i\cap I_h|$, $\E|I_i|$, $\E|I_h|$ is $T(1+o(1))$. As in the proof of
 Proposition~\ref{prop:asyncrep},
-$\rho_{ih}=c_{ih}\E|I_i\cap I_h|/\sqrt{\E|I_i|\,\E|I_h|}\to c_{ih}$. \qed
+$\rho_{ih}=\bar\rho_{ih}\E|I_i\cap I_h|/\sqrt{\E|I_i|\,\E|I_h|}\to \bar\rho_{ih}$. \qed
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -1790,41 +1844,47 @@ no jump with the other and simultaneous crossing has probability zero. \qed
 
 \subsection*{Proof of Proposition~\ref{prop:notensor}}
 
-By Proposition~\ref{prop:selfsim} we may take $t=1$. Write $a:=a_j\wedge a_h$
+By Proposition~\ref{prop:selfsim} we may take $t=1$, and we take
+$\varepsilon<1$. Write $\underline a:=a_j\wedge a_h$
 and split $Z=Z^{<}+Z^{>}$, where $Z^{>}$ collects the jumps of $Z$ larger than
-$1/a$. Then $Z^{>}$ is a compound Poisson process with rate
-$\lambda:=\bar\Pi_{\alpha}(1/a)>0$, independent of $(X_j,X_h,Z^{<})$; let $T$ be
-its first jump time, so $T\sim\mathrm{Exp}(\lambda)$. Put
+$1/\underline a$. Then $Z^{>}$ is a compound Poisson process with rate
+$\lambda_0:=\bar\Pi_{\alpha}(1/\underline a)>0$, independent of $(X_j,X_h,Z^{<})$; let $T^{>}$ be
+its first jump time, so $T^{>}\sim\mathrm{Exp}(\lambda_0)$. Put
 $S'_i:=X_i+a_iZ^{<}$ for $i\in\{j,h\}$ and
 $\tau_\varepsilon:=\inf\{u: S'_j(u)\vee S'_h(u)>\varepsilon\}$.
 
-On $\{T<\tau_\varepsilon\}$ we have $S_i=S'_i$ on $[0,T)$, so
-$S_i(T-)=S'_i(T-)\le\varepsilon<1$ and neither clock has crossed $1$ before $T$;
-at $T$ each $S_i$ jumps by $a_i\Delta Z(T)>a_i/a\ge1$, so both cross $1$ at $T$.
-Hence $L_j(1)=L_h(1)=T$ and $H_i(1)=S_i(T-)\le\varepsilon$ for $i=j,h$, and
+On $\{T^{>}<\tau_\varepsilon\}$ we have $S_i=S'_i$ on $[0,T^{>})$, so
+$S_i(T^{>}-)=S'_i(T^{>}-)\le\varepsilon<1$ and neither clock has crossed $1$
+before $T^{>}$; at $T^{>}$ each $S_i$ jumps by
+$a_i\Delta Z(T^{>})>a_i/\underline a\ge1$, so both cross $1$ at $T^{>}$. Hence
+$L_j(1)=L_h(1)=T^{>}$ and $H_i(1)=S_i(T^{>}-)\le\varepsilon$ for $i=j,h$, and
 \begin{equation}
 \PP\big[H_j(1)\le\varepsilon,\,H_h(1)\le\varepsilon\big]
-\ge \PP[T<\tau_\varepsilon]
-= \E\big[1-e^{-\lambda\tau_\varepsilon}\big].
+\ge \PP[T^{>}<\tau_\varepsilon]
+= \E\big[1-e^{-\lambda_0\tau_\varepsilon}\big].
 \end{equation}
 Since $S'_j\vee S'_h\le R:=X_j+X_h+(a_j+a_h)Z$, we have
 $\tau_\varepsilon\ge\tau^R_\varepsilon:=\inf\{u:R(u)>\varepsilon\}$. Under
-Assumption~\ref{ass:equal}, $R$ is an $\alpha$-stable subordinator, so
-$\tau^R_\varepsilon\eqd\varepsilon^{\alpha}\tau^R_1$ with
-$0<\E[\tau^R_1]<\infty$. By Fatou's lemma,
+Assumption~\ref{ass:equal}, $R$ is an $\alpha$-stable subordinator with Laplace
+exponent $\kappa_R\lambda^\alpha$, $\kappa_R=2+(a_j+a_h)^\alpha$, so
+$\tau^R_\varepsilon\eqd\varepsilon^{\alpha}\tau^R_1$ and
+$\E[\tau^R_1]=1/\big(\kappa_R\Gamma(1+\alpha)\big)\in(0,\infty)$, the potential
+of $[0,1]$. By Fatou's lemma,
 \begin{equation}
 \liminf_{\varepsilon\downarrow0}\varepsilon^{-\alpha}
-\E\big[1-e^{-\lambda\varepsilon^{\alpha}\tau^R_1}\big]
-\ge \lambda\,\E[\tau^R_1]>0,
+\E\big[1-e^{-\lambda_0\varepsilon^{\alpha}\tau^R_1}\big]
+\ge \lambda_0\,\E[\tau^R_1]>0,
 \end{equation}
-which gives \eqref{eq:smallball}. For the marginals, \eqref{eq:beta} gives
+which gives \eqref{eq:smallball}, for instance with
+$c=\lambda_0\E[\tau^R_1]/2$ and $\varepsilon$ small enough. For the marginals,
+\eqref{eq:beta} gives
 $\PP[H_i(1)\le\varepsilon]=\frac{\sin(\pi\alpha)}{\pi}\int_0^\varepsilon
 s^{\alpha-1}(1-s)^{-\alpha}ds\sim\frac{\sin(\pi\alpha)}{\pi\alpha}\varepsilon^{\alpha}$,
 so the product is of order $\varepsilon^{2\alpha}=o(\varepsilon^{\alpha})$ and
-the joint law is not the product of its marginals. The statement about the
-tensorized identity follows because \eqref{eq:local} with $\mu_\alpha$ replaced
-by a different measure describes a different family of mixtures; the size of
-the discrepancy is reported in Table~\ref{tab:evolution}. \qed
+the joint law is not the product of its marginals. Consequently the tensorized
+identity, which is \eqref{eq:local} with $\mu_\alpha$ replaced by a product
+measure, cannot be derived from the one-clock identity; that it is actually
+violated is shown numerically in Table~\ref{tab:evolution}. \qed
 
 \subsection*{Proof of Proposition~\ref{prop:homog}}
 
