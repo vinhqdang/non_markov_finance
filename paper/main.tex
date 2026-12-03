@@ -34,6 +34,51 @@
 
 %%%%%%%%%%%%%%%%%%%%% Publisher's Area please ignore %%%%%%%%%%%%%%%
 \catchline{}{}{}{}{}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\title{COUPLED STALENESS CLOCKS IN FACTOR MODELS:\\
+MULTIVARIATE INVERSE SUBORDINATION\\
+AND ITS EMPIRICAL BOUNDARY}
+
+\author{QUANG-VINH DANG}
+
+\address{British University Vietnam, Ecopark Campus\\
+Hung Yen, Vietnam\\
+\email{vinh.dq4@buv.edu.vn}}
+
+\maketitle
+
+\begin{history}
+\received{(Day Month Year)}
+\revised{(Day Month Year)}
+\accepted{(Day Month Year)}
+\end{history}
+
+\begin{abstract}
+We study a multi-asset factor model in which each latent Markov factor is
+observed through its own staleness clock: the undershoot of one component of a
+multivariate stable subordinator with a common shock, extending the
+multivariate inverse subordination of Beghin, Macci and Ricciuti to the
+last-trade times that a stale price records. The normalized undershoot vector
+is exactly self-similar, its marginals are blind to the common shock, and its
+joint law is nevertheless not a product. We represent the probability of
+simultaneous staleness through the bivariate potential measure, obtained in
+closed form at index one half. When assets sample one efficient price at their
+own last-trade times, measured correlations are attenuated by a factor whose
+long-horizon limit we derive exactly: it stays below one and depends on the
+common shock for infinite-mean clocks, so the Epps effect never vanishes,
+whereas it equals one for any finite-mean clock. On cryptocurrency and equity
+trade data the infinite-mean duration tail is not found: the estimated index
+depends on the event definition and the diurnal cycle, and no series is both a
+plausible power law and infinite-mean. Co-trading dependence holds in sign but
+is weaker than the model implies.
+\end{abstract}
+
+\keywords{Price staleness; inverse subordinator; undershoot; Epps effect;
+nonsynchronous trading; inter-trade durations.}
+
+\ccode{Mathematics Subject Classification 2020: 60G51, 60G52, 91G70}
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Introduction}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -188,6 +233,22 @@ combinations rising, falling, hump-shaped and dip-shaped term structures each
 occur with frequency between \shareRising{}\% and \shareHump{}\%, so its shape
 does not identify the staleness parameters.
 
+\item \textbf{Asynchronous sampling and a persistent Epps effect}
+(Section~\ref{sec:async}). When each asset records one common efficient price
+at its own last-trade time, the return correlation equals the efficient
+correlation times an attenuation factor $\eta_{ih}(\Delta/t)$ that depends on
+the return horizon $\Delta$ only relative to the time $t$ since the clocks
+started (Proposition~\ref{prop:asyncrep}). We prove that as $\Delta\to\infty$
+the factor tends to $\E[U_i\wedge U_h]/\alpha<1$, where $(U_i,U_h)$ are the
+normalized undershoots, and give this limit exactly in terms of the bivariate
+potential measure (Theorem~\ref{thm:etainf}); for independent clocks at
+$\alpha=1/2$ it equals $1-4/\pi^2$. The measured correlation therefore never
+recovers the efficient one, and the shortfall depends on the common-shock
+loading, which marginal staleness cannot see. For any clock with a finite mean
+the factor tends to one instead (Proposition~\ref{prop:finitemean}). The
+classical Epps effect disappears at long horizons; with an infinite-mean clock
+it does not, and it changes with the time elapsed since the clocks started.
+
 \item \textbf{The tail assumption in trade data} (Section~\ref{sec:empirics}).
 On \cryptoNsym{} cryptocurrency pairs spanning \cryptoVolDecades{} orders of
 magnitude in turnover and \hoseNsym{} Vietnamese equities, the Hill estimate of
@@ -218,7 +279,11 @@ dependence has the predicted sign but is weaker than the model implies.
 The results split according to what they use. Results that use only the common
 jumps of the clocks -- the representation of simultaneous staleness and the
 non-product joint law -- extend to clocks with any L\'evy tail, although their
-explicit form here uses the stable case. Results that use exact
+explicit form here uses the stable case. The persistence of the Epps
+attenuation is the opposite case: Theorem~\ref{thm:etainf} and
+Proposition~\ref{prop:finitemean} together show that it is a consequence of the
+infinite mean, so it offers a test of $\alpha<1$ through correlations rather
+than through tail estimation. Results that use exact
 self-similarity -- the Beta marginal law, the $t$-free mixing measure and the
 differential identity -- require $\alpha<1$ and fail when durations have a
 finite mean.
@@ -232,7 +297,7 @@ property: it behaves like an $\alpha$-stable clock at horizons below
 $1/\theta_j$ and has a finite mean. We have not fitted it; Section~\ref{sec:discussion}
 states the open questions.
 
-Sections~\ref{sec:model}--\ref{sec:corr} develop the theory,
+Sections~\ref{sec:model}--\ref{sec:async} develop the theory,
 Section~\ref{sec:empirics} the empirical analysis and
 Section~\ref{sec:discussion} the consequences. Proofs are in \ref{app:proofs},
 simulation and estimation methods in \ref{app:numerics}, and reproduction
@@ -809,8 +874,7 @@ which grows with $\Delta$ and so does produce a rising term structure --
 and whose growth rate is governed by how strongly the two clocks are coupled.
 The distinction matters for identification: it is the second variant, not the
 one analyzed here, in which the common-shock loading leaves a signature in
-second moments. We have not developed that case, and flag it as the natural
-companion to Question~\ref{q:tempered}.
+second moments. Section~\ref{sec:async} develops that case.
 \end{remark}
 
 \begin{table}[t]
@@ -888,6 +952,201 @@ mechanism.}
 \alttext{Bar chart with four bars of comparable height labelled rising,
 falling, hump and dip, plus a negligible flat category.}
 \end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Asynchronous Sampling: An Epps Effect That Does Not Vanish}\label{sec:async}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+In specification \eqref{eq:twofactor} every asset sees the common factor through
+the same clock, so the views of two assets are never out of step
+(Remark~\ref{rem:epps}). Nonsynchronous trading in the sense of \citet{lo90} and
+\citet{epp79} is the opposite situation: there is one efficient price, and each
+asset records it at its own last trade. In this section the common factor is
+sampled at asset-specific undershoots, and the coupling of the clocks becomes
+visible in second moments.
+
+\begin{definition}\label{def:async}
+Let $W_0,W_1,\dots,W_k$ be independent standard Brownian motions, independent of
+the clock vector of Definition~\ref{def:clock}. The \emph{asynchronously
+sampled} log-prices are
+\begin{equation}
+P_i(t) = \sigma_i W_i\big(H_i(t)\big) + \beta_i W_0\big(H_i(t)\big),
+\qquad \sigma_i\ge0,\ \beta_i\in\R .
+\label{eq:async}
+\end{equation}
+The \emph{efficient correlation} of assets $i$ and $h$ is
+$c_{ih}:=\beta_i\beta_h\big/\sqrt{(\sigma_i^2+\beta_i^2)(\sigma_h^2+\beta_h^2)}$,
+the correlation of $P_i$ and $P_h$ when $H_i(t)=H_h(t)=t$.
+\end{definition}
+
+For $0<t<T$ write $I_j:=(H_j(t),H_j(T)]$ for the calendar interval over which
+asset $j$'s return on $[t,T]$ actually accrues, and $\rho_{ih}(t,\Delta)$ for
+the correlation of the returns of assets $i$ and $h$ over $[t,t+\Delta]$.
+
+\begin{proposition}\label{prop:asyncrep}
+Under Assumption~\ref{ass:equal}, for $t,\Delta>0$,
+\begin{equation}
+\rho_{ih}(t,\Delta) = c_{ih}\,\eta_{ih}(\Delta/t),
+\qquad
+\eta_{ih}(x) := \frac{\E\,|I_i\cap I_h|}{\alpha\,\Delta}\Big|_{\Delta=xt},
+\label{eq:asyncrep}
+\end{equation}
+where $|\cdot|$ is Lebesgue measure and $\eta_{ih}$ depends on $(t,\Delta)$
+only through $x=\Delta/t$. Moreover $0<\eta_{ih}(x)<1$ for every $x>0$.
+\end{proposition}
+
+Two consequences are immediate. The staleness attenuation $\eta_{ih}$ is an
+Epps effect: the measured correlation is the efficient one multiplied by a
+factor below one. And because $\eta_{ih}$ depends on $\Delta/t$, the
+correlation over a \emph{fixed} return horizon changes with the time $t$ elapsed
+since the clocks were started. With the clock started at the market open, the
+model therefore predicts that correlations measured over the same horizon drift
+through the trading session -- an ageing effect that has no counterpart for
+clocks with a finite mean, whose staleness reaches a stationary regime.
+
+\subsection{The long-horizon limit}
+
+Let $(U_i,U_h)$ denote the $(i,h)$ marginal of the mixing measure $\mu_\alpha$
+of Proposition~\ref{prop:selfsim}, so $U_j\eqd H_j(1)\sim\Bet(\alpha,1-\alpha)$,
+and let $F$ be the $\Bet(\alpha,1-\alpha)$ distribution function.
+
+\begin{theorem}\label{thm:etainf}
+Under Assumption~\ref{ass:equal},
+\begin{equation}
+\lim_{x\to\infty}\eta_{ih}(x) = \eta^{\infty}_{ih}
+:= \frac{\E[U_i\wedge U_h]}{\alpha}
+= \frac{2\alpha-1+\int_0^1 G_{ih}(s)\,ds}{\alpha}\ \in(0,1),
+\label{eq:etainf}
+\end{equation}
+where $G_{ih}(s):=\PP[U_i\le s,\,U_h\le s]$ is given, for $s\in(0,1)$, by
+\begin{equation}
+G_{ih}(s) = \int_{[0,s]^2}\Big[
+\bar\Pi_\alpha\Big(\tfrac{1-x}{a_i}\vee\tfrac{1-y}{a_h}\Big)
++\Lambda_{ih}(x,y)+\Lambda_{hi}(y,x)\Big]\,U_{ih}(dx,dy),
+\label{eq:Gih}
+\end{equation}
+with $U_{ih}$ the bivariate potential measure of Theorem~\ref{thm:atomformula}
+and
+\begin{equation}
+\Lambda_{ih}(x,y) := \bar\Pi_\alpha(1-x)\,F\Big(\frac{s-y}{1-y}\Big)
++ \int_{\frac{1-x}{a_i}}^{\frac{s-y}{a_h}}
+F\Big(\frac{s-y-a_h\zeta}{1-y-a_h\zeta}\Big)\,\Pi_\alpha(d\zeta),
+\label{eq:Lambda}
+\end{equation}
+the integral being zero when its upper limit does not exceed the lower.
+Consequently $\lim_{\Delta\to\infty}\rho_{ih}(t,\Delta)=c_{ih}\,\eta^\infty_{ih}<c_{ih}$
+for every $t>0$.
+\end{theorem}
+
+The three terms in \eqref{eq:Gih} correspond to the three ways both clocks can
+jump over $(s,1]$: by one common jump (the first term, which at $s=1$ reduces
+to the simultaneity atom \eqref{eq:atomformula}), or by clock $i$ first and
+clock $h$ later, or the reverse. In $\Lambda_{ih}$ the jump that carries clock
+$i$ over level one is either idiosyncratic, in which case clock $h$ has not
+moved, or common, in which case it must leave clock $h$ at or below $s$; in both
+cases the factor $F(\cdot)$ is the probability that clock $h$, restarted from
+its new position, later jumps over $(s,1]$, which by the scale invariance of the
+generalized arcsine law depends only on the ratio shown.
+
+For independent clocks $G_{ih}=F^2$ and \eqref{eq:etainf} needs no potential
+measure. At $\alpha=1/2$, where $F(s)=\tfrac2\pi\arcsin\sqrt s$, it evaluates
+in closed form:
+\begin{equation}
+\eta^{\infty}_{ih}\big|_{a_i=a_h=0,\ \alpha=1/2} = 1-\frac{4}{\pi^2}
+\approx \asyncEtaInfIndep .
+\label{eq:etaindep}
+\end{equation}
+With a common shock the joint law of $(U_i,U_h)$ puts more mass near the
+diagonal, $G_{ih}$ rises above $F^2$, and the attenuation is smaller.
+
+\begin{remark}[the common shock in second moments]\label{rem:asyncident}
+Proposition~\ref{prop:beta} says the loadings $a_j$ leave every marginal
+staleness distribution unchanged, and Proposition~\ref{prop:rhoflat} says they
+leave no trace in the correlation term structure of
+specification~\eqref{eq:twofactor}. Under asynchronous sampling they do: through
+$G_{ih}$, the long-horizon attenuation $\eta^\infty_{ih}$ depends on $a_i,a_h$
+and on nothing else but $\alpha$.
+\end{remark}
+
+\subsection{Finite-mean clocks: the Epps effect disappears}
+
+The persistence of the attenuation is a consequence of the infinite mean, not
+of staleness as such.
+
+\begin{proposition}\label{prop:finitemean}
+Let $(S_i,S_h)$ be any bivariate subordinator, not necessarily stable, whose
+components are not identically zero and have finite means, and define $P_i,P_h$
+by \eqref{eq:async} with $H_j$ the corresponding undershoots. Then for every
+$t>0$,
+\begin{equation}
+\lim_{\Delta\to\infty}\rho_{ih}(t,\Delta)=c_{ih}.
+\end{equation}
+\end{proposition}
+
+The proof rests on the fact that, for a finite mean, the age $T-H_j(T)$ is
+$o(T)$ almost surely, so the two accrual intervals $I_i$ and $I_h$ differ only
+at their ends. In the stable case the age is a fixed fraction of $T$, and the
+ends never become negligible. Section~\ref{sec:empirics} shows that the
+duration data favour a finite mean; Proposition~\ref{prop:finitemean} says what
+that implies for correlations: the classical Epps effect, which disappears at
+long horizons, rather than the persistent attenuation of
+Theorem~\ref{thm:etainf}.
+
+\subsection{Numerical verification}
+
+Table~\ref{tab:async} compares \eqref{eq:etainf}, evaluated with the
+closed-form potential density of Theorem~\ref{thm:potential}, with exact
+simulation at $\alpha=1/2$, \asyncNPathsHalf{} paths per loading. Across five
+loadings and five values of $s$, the distribution function \eqref{eq:Gih}
+agrees with simulation to within \asyncMaxZ{} standard errors, and
+$\eta^\infty_{ih}$ to within the figures in the last column; at $a=0$ the
+closed form $1-4/\pi^2=\asyncEtaInfIndep$ is reproduced as
+\asyncEtaInfIndepMC. The attenuation decreases with the loading, from
+\asyncEtaInfIndep{} for independent clocks to \asyncEtaInfOne{} at $a=1$. It
+also decreases with the index: at $a=1$, $\eta^\infty$ rises from
+\asyncEtaInfAlphaLo{} at $\alpha=\asyncAlphaLo$ to \asyncEtaInfAlphaHi{} at
+$\alpha=\asyncAlphaHi$, and the independent-clock formula matches simulation to
+within \asyncIdxIndepMaxZ{} standard errors over the same range.
+
+Figure~\ref{fig:epps}(a) shows the whole function $x\mapsto\eta_{ih}(x)$.
+At $a=1$ it rises from \asyncTermEtaSmallX{} at $x=10^{-3}$ to
+\asyncTermEtaLargeX{} at $x=10^{3}$, against the limit \asyncEtaInfOne{} of
+Theorem~\ref{thm:etainf}. In every case it is increasing in $x$, and for
+$x\ge10^{-2}$ increasing in the loading. Two features are visible that the
+theorem does not cover: the correlation vanishes at short horizons, which is
+the classical Epps effect, and, since $\eta_{ih}$ increases in $x=\Delta/t$,
+the correlation over a fixed horizon $\Delta$ \emph{falls} as the time $t$
+since the start of the clocks grows. Panel (b) shows the contrast of
+Proposition~\ref{prop:finitemean}, for compound Poisson clocks with Pareto
+jumps of tail index $3/2$ (finite mean, infinite variance) and a common shock:
+the attenuation factor, here normalized by the simulated mean increments,
+rises from \asyncFiniteEtaSmall{} at $\Delta=1$ to \asyncFiniteEtaMax{} at
+$\Delta=10^5$.
+
+\begin{table}[t]
+\tbl{Long-horizon attenuation $\eta^\infty_{12}$ at $\alpha=1/2$,
+$a_1=a_2=a$: Theorem~\ref{thm:etainf} against exact simulation. The $a=0$ row
+is the closed form $1-4/\pi^2$.}
+{\input{tab_async}}
+\label{tab:async}
+\end{table}
+
+\begin{figure}[t]
+\centerline{\includegraphics[width=5in]{fig_epps}}
+\vspace*{6pt}
+\caption{(a) The staleness attenuation $\eta_{12}(x)$, $x=\Delta/t$, of the
+asynchronously sampled model at $\alpha=1/2$ for four loadings (markers, two
+standard errors), with the limits of Theorem~\ref{thm:etainf} (horizontal
+lines). (b) The same quantity for finite-mean compound Poisson clocks at
+$t=20$; it tends to one, as Proposition~\ref{prop:finitemean} states.}
+\label{fig:epps}
+\alttext{Left panel: four increasing curves of attenuation against the log of
+the horizon ratio, each levelling off at its theoretical limit between 0.59 and
+0.74. Right panel: one increasing curve approaching the line at one.}
+\end{figure}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Testing the Load-Bearing Assumption}\label{sec:empirics}
@@ -1351,7 +1610,11 @@ bivariate potential measure, which at $\alpha=1/2$ reduces to a one-dimensional
 integral with a logarithmic diagonal singularity. The joint law satisfies a
 differential identity driven by size-biased mixing measures that reduces to a
 classical confluent hypergeometric identity for one clock and quantifies the
-error of tensorizing the one-clock identity.
+error of tensorizing the one-clock identity. When the assets sample one
+efficient price at their own last-trade times, the correlation is attenuated
+by a factor depending on the horizon only relative to the age of the clocks;
+its long-horizon limit, which we give exactly, stays below one and depends on
+the common shock, whereas any finite-mean clock lets the attenuation vanish.
 
 We have also reported negative results a reader needs in order to use any of
 this. Under staleness alone the correlation term structure is exactly flat, and
@@ -1383,6 +1646,89 @@ problem we would work on next.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Proofs}\label{app:proofs}
+\subsection*{Proof of Proposition~\ref{prop:asyncrep}}
+
+Conditionally on the clocks, $P_i(t+\Delta)-P_i(t)=\sigma_iW_i(I_i)+\beta_iW_0(I_i)$,
+where $W(I)$ denotes the increment of $W$ over $I$. These are centred Gaussian
+with conditional variance $(\sigma_i^2+\beta_i^2)|I_i|$ and conditional
+covariance $\beta_i\beta_h|I_i\cap I_h|$, since $W_0$ is shared and
+$W_i,W_h$ are independent. The conditional means vanish, so the unconditional
+moments are the expectations of these quantities. By
+Proposition~\ref{prop:beta}, $\E[H_j(t)]=\alpha t$, so
+$\E|I_j|=\alpha\Delta$, which gives \eqref{eq:asyncrep}. By
+Proposition~\ref{prop:selfsim} the vector $(H_i(t),H_i(T),H_h(t),H_h(T))$
+scales jointly with $(t,T)$, so $\E|I_i\cap I_h|/\Delta$ depends only on
+$\Delta/t$. Finally, $|I_i\cap I_h|\le|I_i|$, and the inequality is strict
+on the event that the range of $S_i$ meets $(t,T]$ while that of $S_h$ does
+not (for instance because a jump of $X_h$ straddles $[t,T]$), which has positive
+probability; hence $\E|I_i\cap I_h|<\E|I_i|=\alpha\Delta$ and $\eta_{ih}<1$.
+With positive probability neither $S_i$ nor $S_h$ has a jump larger than
+$\Delta$ before crossing $T$; then both ranges meet $(t,T]$, so
+$H_i(T)\wedge H_h(T)>t\ge H_i(t)\vee H_h(t)$ and $|I_i\cap I_h|>0$. Hence
+$\eta_{ih}>0$. \qed
+
+\subsection*{Proof of Theorem~\ref{thm:etainf}}
+
+By Proposition~\ref{prop:asyncrep} we may take $T=1$ and $t=\varepsilon$, so
+$x=(1-\varepsilon)/\varepsilon\to\infty$ as $\varepsilon\downarrow0$. Since
+$0\le H_j(\varepsilon)\le\varepsilon$,
+\begin{equation}
+\big|\,|I_i\cap I_h|-H_i(1)\wedge H_h(1)\,\big|\le\varepsilon,
+\end{equation}
+so $\E|I_i\cap I_h|\to\E[U_i\wedge U_h]$, while $\alpha\Delta\to\alpha$. The
+second expression in \eqref{eq:etainf} follows from
+$\E[U_i\wedge U_h]=\int_0^1\PP[U_i>s,U_h>s]\,ds$, inclusion--exclusion, and
+$\int_0^1(1-F)=\E U_j=\alpha$.
+
+For \eqref{eq:Gih}, note that $\{H_j(1)\le s\}$ is the event that the range of
+$S_j$ does not meet $(s,1]$, i.e. that $S_j$ crosses level one by a jump from a
+pre-jump position at most $s$. Split according to whether
+$L_i(1)=L_h(1)$, $L_i(1)<L_h(1)$ or $L_i(1)>L_h(1)$.
+
+\emph{Common crossing.} This requires a jump of $Z$ at a time $u$ with
+$S_i(u-)=x\le s$, $S_h(u-)=y\le s$ and $\zeta=\Delta Z(u)$ exceeding both
+$(1-x)/a_i$ and $(1-y)/a_h$. The compensation formula, exactly as in the proof
+of Theorem~\ref{thm:atomformula}, gives the first term of \eqref{eq:Gih}.
+
+\emph{Clock $i$ first.} At the crossing time $u=L_i(1)$ we need
+$S_i(u-)=x\le s$, $S_h(u-)=y\le s$, a jump carrying $S_i$ above one, and
+$S_h(u)\le s$; after $u$, the range of $S_h$ must not meet $(s,1]$. The jump is
+either a jump $\xi>1-x$ of $X_i$, which leaves $S_h(u)=y$, or a jump $\zeta$ of
+$Z$ with $a_i\zeta>1-x$ and $y+a_h\zeta\le s$. By the strong Markov property at
+$u$, $(S_h(u+r)-S_h(u))_{r\ge0}$ is independent of $\mathcal F_u$ and is a
+stable subordinator of index $\alpha$; by Proposition~\ref{prop:beta} and scale
+invariance, the probability that its range, shifted to start at
+$y'=S_h(u)\le s$, avoids $(s,1]$ equals
+$\PP[H(1-y')\le s-y']=F\big((s-y')/(1-y')\big)$. The compensation formula
+applied to the Poisson point processes of jumps of $X_i$ and of $Z$, with this
+conditional probability as the post-jump functional, gives
+$\int_{[0,s]^2}\Lambda_{ih}\,dU_{ih}$. The case $L_h(1)<L_i(1)$ is symmetric.
+
+Finally, $\eta^\infty_{ih}<1$ because $\E[U_i\wedge U_h]<\E U_i=\alpha$ as soon
+as $\PP[U_h<U_i]>0$, which holds: with positive probability the first jump
+of size larger than one among $X_i,X_h,Z$ is a jump of $X_h$, at an operational
+time $u$ at which $S_h(u-)<S_i(u-)$; then $U_h=S_h(u-)<S_i(u-)\le U_i$. And
+$\eta^\infty_{ih}>0$ since $U_i\wedge U_h>0$ almost surely. \qed
+
+\subsection*{Proof of Proposition~\ref{prop:finitemean}}
+
+Let $m_j=\E S_j(1)\in(0,\infty)$ and $A_j(T):=T-H_j(T)$. The jump of $S_j$
+that straddles $T$ is no larger than the largest jump of $S_j$ on
+$[0,L_j(T)]$. Since $\sum_{n\ge1}\PP[\text{$S_j$ has a jump larger than
+$\delta n$ on $[n,n+1]$}]\le\sum_n\bar\Pi_j(\delta n)<\infty$ for every
+$\delta>0$ when $m_j<\infty$, Borel--Cantelli gives that the largest jump on
+$[0,v]$ is $o(v)$ almost surely, and $L_j(T)/T\to1/m_j$ almost surely by the
+strong law for subordinators. Hence $A_j(T)/T\to0$ almost surely, and, being
+bounded by one, in mean. Now
+\begin{equation}
+T-t-A_i(T)-A_h(T)\ \le\ |I_i\cap I_h|\ \le\ |I_j|\ \le\ T,
+\end{equation}
+because $\min(H_i(T),H_h(T))\ge T-A_i(T)-A_h(T)$ and
+$\max(H_i(t),H_h(t))\le t$. Dividing by $T$ and taking expectations, each of
+$\E|I_i\cap I_h|$, $\E|I_i|$, $\E|I_h|$ is $T(1+o(1))$. As in the proof of
+Proposition~\ref{prop:asyncrep},
+$\rho_{ih}=c_{ih}\E|I_i\cap I_h|/\sqrt{\E|I_i|\,\E|I_h|}\to c_{ih}$. \qed
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \subsection*{Proof of Proposition~\ref{prop:selfsim}}

@@ -27,6 +27,7 @@ theory:
 	$(RUN) exp04_evolution.py
 	$(RUN) exp05_correlation.py
 	$(RUN) exp06_rho_exact.py
+	$(RUN) exp14_async_epps.py
 
 empirics:
 	$(RUN) exp10_crypto_durations.py

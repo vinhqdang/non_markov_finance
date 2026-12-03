@@ -473,9 +473,63 @@ def do_hose():
     (PAPER / "tab_hose.tex").write_text("\n".join(lines))
 
 
+def do_exp14():
+    d = load("exp14_async_epps")
+    if not d:
+        return
+    fc = d["formula_check"]
+    G = pd.DataFrame(fc["G"])
+    E = pd.DataFrame(fc["eta"])
+    ts = pd.DataFrame(d["term_structure"]["rows"])
+    idx = pd.DataFrame(d["other_indices"]["rows"])
+    cp = pd.DataFrame(d["finite_mean"]["rows"])
+    st = d["other_indices"]["stress"]
+
+    mac("asyncNPathsHalf", si(fc["n_paths"]))
+    mac("asyncMaxZ", f"{max(G['z'].abs().max(), E['z'].abs().max()):.2f}")
+    e0 = E[E.a == 0].iloc[0]
+    e1 = E[E.a == 1].iloc[0]
+    mac("asyncEtaInfIndep", f"{e0['theory']:.4f}")
+    mac("asyncEtaInfIndepMC", f"{e0['mc']:.4f}")
+    mac("asyncEtaInfOne", f"{e1['theory']:.4f}")
+    mac("asyncEtaInfOneMC", f"{e1['mc']:.4f}")
+    mac("asyncEtaInfOneSE", f"{e1['se']:.4f}")
+    mac("asyncEtaInfOneZ", f"{e1['z']:+.2f}")
+
+    t1 = ts[(ts.a == 1)].sort_values("x")
+    mac("asyncTermEtaSmallX", f"{t1['eta'].iloc[0]:.3f}")
+    mac("asyncTermEtaLargeX", f"{t1['eta'].iloc[-1]:.3f}")
+    mac("asyncTermBothLargeX", f"{t1['both_trade'].iloc[-1]:.3f}")
+    mac("asyncTermIndepLargeX", f"{ts[(ts.a == 0)].sort_values('x')['eta'].iloc[-1]:.3f}")
+
+    lo_hi = idx[idx.a == 1]
+    mac("asyncEtaInfAlphaLo", f"{lo_hi['eta_mc'].min():.3f}")
+    mac("asyncEtaInfAlphaHi", f"{lo_hi['eta_mc'].max():.3f}")
+    mac("asyncAlphaLo", f"{min(idx.alpha):g}")
+    mac("asyncAlphaHi", f"{max(idx.alpha):g}")
+    mac("asyncIdxIndepMaxZ", f"{idx[idx.a == 0]['z'].abs().max():.2f}")
+    mac("asyncIdxOkMin", f"{idx['ok_frac'].min():.5f}")
+    mac("asyncIdxTruncMax", sci(idx['trunc_mass'].max()))
+    mac("asyncStressRaw", f"{st['raw_eta']:.4f}")
+    mac("asyncStressComp", f"{st['comp_eta']:.4f}")
+
+    mac("asyncFiniteEtaSmall", f"{cp['eta'].iloc[0]:.3f}")
+    mac("asyncFiniteEtaMax", f"{cp['eta'].iloc[-1]:.4f}")
+    mac("asyncFiniteNPaths", si(d["finite_mean"]["n_paths"]))
+
+    lines = [r"\begin{tabular}{@{}cccccr@{}}", r"\toprule",
+             r"$a$ & $\eta_\infty$ theory & simulation & s.e. & difference & $z$ \\",
+             r"\colrule"]
+    for t in E.itertuples():
+        lines.append(f"{t.a:g} & {t.theory:.4f} & {t.mc:.4f} & {t.se:.4f} & "
+                     f"{t.diff:+.4f} & {t.z:+.2f} \\\\")
+    lines += [r"\botrule", r"\end{tabular}"]
+    (PAPER / "tab_async.tex").write_text("\n".join(lines))
+
+
 def main():
     for f in (do_exp01, do_exp02, do_exp03, do_exp04, do_exp05, do_exp06,
-              do_exp12, do_exp13,
+              do_exp12, do_exp13, do_exp14,
               do_crypto, do_hose):
         try:
             f()

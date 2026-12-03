@@ -273,10 +273,51 @@ def fig_deseason():
     _save(fig, "fig_deseason")
 
 
+def fig_epps():
+    d = _load("exp14_async_epps")
+    if not d:
+        return
+    ts = pd.DataFrame(d["term_structure"]["rows"])
+    th = d["term_structure"]["theory_inf"]
+    cp = pd.DataFrame(d["finite_mean"]["rows"])
+    # greyscale, distinguished by marker and dash pattern (as elsewhere in this file)
+    style = {0.0: ("k", "o", "-"), 0.5: ("0.35", "s", "--"),
+             1.0: ("0.55", "^", "-."), 2.0: ("k", "D", ":")}
+    fig, ax = plt.subplots(1, 2, figsize=(W, 2.1))
+    for a, (col, mk, ls) in style.items():
+        g = ts[ts.a == a].sort_values("x")
+        if g.empty:
+            continue
+        ax[0].errorbar(g["x"], g["eta"], yerr=2 * g["se"], fmt=mk, color=col,
+                       ms=2.8, capsize=1.5, lw=0.7, mfc="w" if a == 0.0 else col,
+                       label=rf"$a={a:g}$")
+        ax[0].axhline(th[str(a)], color=col, ls=ls, lw=0.8)
+    ax[0].set_xscale("log")
+    ax[0].set_xlabel(r"$x=\Delta/t$")
+    ax[0].set_ylabel(r"$\eta(t,\Delta)$")
+    ax[0].set_ylim(0.0, 1.0)
+    ax[0].grid(True, alpha=0.6)
+    ax[0].legend(frameon=False, loc="upper left", ncol=2)
+    ax[0].set_title(r"(a) term structure, $\alpha=1/2$", loc="left")
+
+    ax[1].axhline(1.0, color="k", ls="--", lw=0.9)
+    ax[1].errorbar(cp["delta"], cp["eta"], yerr=2 * cp["se"], fmt="o", color="k",
+                   ms=3.0, capsize=1.5, lw=0.7, mfc="none")
+    ax[1].set_xscale("log")
+    ax[1].set_xlabel(r"$\Delta$")
+    ax[1].set_ylabel(r"$\eta(t,\Delta)$, $t=20$")
+    ax[1].set_ylim(0.0, 1.05)
+    ax[1].grid(True, alpha=0.6)
+    ax[1].set_title(r"(b) finite-mean clocks, $a=1$", loc="left")
+    fig.tight_layout(pad=0.3)
+    _save(fig, "fig_epps")
+
+
 def main():
     print("generating figures ...")
     for f in (fig_simulator, fig_atom, fig_potential, fig_correlation,
-              fig_event_definition, fig_cross_section, fig_deseason):
+              fig_event_definition, fig_cross_section, fig_deseason,
+              fig_epps):
         try:
             f()
         except Exception as exc:                                   # noqa: BLE001

@@ -155,3 +155,111 @@ def rho_zero(a_i, a_h, sigma_i, sigma_h, alpha_i, alpha_h, alpha_c):
         * (sigma_h ** 2 * alpha_h + a_h ** 2 * alpha_c)
     )
     return num / den
+
+
+# ---------------------------------------------------------------------------
+# Asynchronous sampling: staleness attenuation (alpha = 1/2)
+# ---------------------------------------------------------------------------
+#
+# With H_j = H_j(1) the undershoot of clock j at level 1 (H_j(0) = 0), the
+# long-horizon attenuation is eta_inf = E[min(H_1, H_2)] / alpha.  Since
+# P(H_j <= s) = F(s) for every j, with F the Beta(alpha, 1-alpha) cdf,
+#
+#     eta_inf = (2 alpha - 1 + int_0^1 G(s) ds) / alpha,   G(s) = P[H_1 <= s, H_2 <= s].
+
+
+def _gl_unit(n):
+    """Gauss-Legendre nodes and weights on (0, 1)."""
+    x, w = np.polynomial.legendre.leggauss(n)
+    return 0.5 * (x + 1.0), 0.5 * w
+
+
+def _arcsine_cdf(z):
+    """cdf of Beta(1/2, 1/2): the marginal law of H_j(1) at alpha = 1/2."""
+    return beta_dist(0.5, 0.5).cdf(np.clip(z, 0.0, 1.0))
+
+
+def independent_undershoot_cdf_half(s):
+    """G(s) = F(s)^2: the joint cdf for independent clocks (a = 0)."""
+    return _arcsine_cdf(s) ** 2
+
+
+def independent_eta_inf(alpha):
+    """(2 alpha - 1 + int_0^1 F(s)^2 ds)/alpha for independent clocks, by quadrature."""
+    F = beta_dist(alpha, 1.0 - alpha).cdf
+    val, _ = integrate.quad(lambda s: F(s) ** 2, 0.0, 1.0, limit=400)
+    return (2.0 * alpha - 1.0 + val) / alpha
+
+
+def joint_undershoot_cdf_half(s, a, n_outer=120, n_inner=120, n_z=60, n_pot=80):
+    """G(s) = P[H_1(1) <= s, H_2(1) <= s] for S_j = X_j + a Z at alpha = 1/2, a > 0.
+
+        G(s) = int int_{[0,s]^2} u(x,y) [ Pibar((1-min(x,y))/a) + lead(x,y) + lead(y,x) ] dx dy,
+
+        lead(x,y) = Pibar(1-x) F((s-y)/(1-y))
+                    + int_{(1-x)/a}^{(s-y)/a} pi(z) F((s-y-a z)/(1-y-a z)) dz,
+
+    where u is the bivariate potential density (`potential_density_half_grid`),
+    Pibar(z) = z^{-1/2}/sqrt(pi), pi(z) = (1/2)/sqrt(pi) z^{-3/2}, and F is the
+    arcsine cdf.  The square [0,s]^2 is split into {x < y} and its mirror image;
+    on each, y = s v^2 and x = y (1 - w^2) absorb the endpoint singularities.
+    The z-integral of lead() is empty (zero) whenever (s-y)/a <= (1-x)/a.
+    """
+    if a <= 0:
+        raise ValueError("a must be positive; use independent_undershoot_cdf_half for a = 0")
+    s = float(s)
+    if s <= 0.0:
+        return 0.0
+    if s >= 1.0:
+        return 1.0
+
+    v, wv = _gl_unit(n_outer)
+    w, ww = _gl_unit(n_inner)
+    q, wq = _gl_unit(n_z)
+
+    y1 = s * v ** 2                                    # y in (0, s)
+    y = np.broadcast_to(y1[:, None], (n_outer, n_inner))
+    x = y * (1.0 - w[None, :] ** 2)                    # x in (0, y)
+    weight = (2.0 * s * v * wv)[:, None] * y * (2.0 * w * ww)[None, :]
+
+    def pibar(z):
+        return levy_tail(z, 0.5)
+
+    def pi_density(z):
+        return 0.5 / np.sqrt(np.pi) * z ** -1.5
+
+    def lead(xa, yb):
+        # clock 1 is stale at xa and crosses level 1 without a common jump; the
+        # other clock (at yb) must then avoid (s, 1] ...
+        t1 = pibar(1.0 - xa) * _arcsine_cdf((s - yb) / (1.0 - yb))
+        lo = (1.0 - xa) / a
+        length = np.maximum((s - yb) / a - lo, 0.0)
+        z = lo[..., None] + length[..., None] * q
+        yp = yb[..., None] + a * z
+        den = 1.0 - yp
+        den = np.where(den > 0.0, den, 1.0)           # only reached with length == 0
+        inner = _arcsine_cdf((s - yp) / den)
+        t2 = np.sum(wq * pi_density(z) * inner, axis=-1) * length
+        return t1 + t2
+
+    total = 0.0
+    for xi, yh in ((x, y), (y, x)):
+        u = potential_density_half_grid(xi, yh, a=a, n_gl=n_pot)
+        same = pibar((1.0 - np.minimum(xi, yh)) / a)
+        total += float(np.sum(weight * u * (same + lead(xi, yh) + lead(yh, xi))))
+    return total
+
+
+def eta_inf_half(a, n_s=200, **kw):
+    """eta_inf for S_j = X_j + a Z at alpha = 1/2 (a = 0 gives 1 - 4/pi^2).
+
+    Integrates G over s = 1 - v^2, which removes the sqrt(1-s) endpoint behaviour.
+    """
+    alpha = 0.5
+    if a == 0:
+        return independent_eta_inf(alpha)
+    v, wv = _gl_unit(n_s)
+    s = 1.0 - v ** 2
+    jac = 2.0 * v * wv
+    G = np.array([joint_undershoot_cdf_half(si, a, **kw) for si in s])
+    return float((2.0 * alpha - 1.0 + np.sum(jac * G)) / alpha)
