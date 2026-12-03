@@ -55,23 +55,24 @@ Hung Yen, Vietnam\\
 \end{history}
 
 \begin{abstract}
-We study a multi-asset factor model in which each latent Markov factor is
+We study a multi-asset factor model where each latent Markov factor is
 observed through its own staleness clock: the undershoot of one component of a
-multivariate stable subordinator with a common shock, extending the
+multivariate stable subordinator with a common shock, extending
 multivariate inverse subordination of Beghin, Macci and Ricciuti to the
 last-trade times that a stale price records. The normalized undershoot vector
 is exactly self-similar, its marginals are blind to the common shock, and its
 joint law is nevertheless not a product. We represent the probability of
-simultaneous staleness through the bivariate potential measure, obtained in
-closed form at index one half. When assets sample one efficient price at their
+simultaneous staleness through the bivariate potential measure, in closed form
+at index one half. When assets sample one efficient price at their
 own last-trade times, measured correlations are attenuated by a factor whose
 long-horizon limit we derive exactly: it stays below one and depends on the
 common shock for infinite-mean clocks, so the Epps effect never vanishes,
 whereas it equals one for any finite-mean clock. On cryptocurrency and equity
-trade data the infinite-mean duration tail is not found: the estimated index
-depends on the event definition and the diurnal cycle, and no series is both a
-plausible power law and infinite-mean. Co-trading dependence holds in sign but
-is weaker than the model implies.
+trade data the infinite-mean tail is not found: the estimated index depends on
+the event definition and the diurnal cycle, no series is both a plausible power
+law and infinite-mean, and the correlation attenuation implied by trade times
+tends to one. Co-trading dependence holds in sign but
+is weaker than predicted.
 \end{abstract}
 
 \keywords{Price staleness; inverse subordinator; undershoot; Epps effect;
@@ -272,6 +273,23 @@ and \jsHosAbove{}\% of asset pairs. Inside the model, the same statistic is
 \benchNullLo{}--\benchNullHi{} even with \emph{zero} common-shock loading,
 because an $\alpha$-stable clock is bursty at every scale. The observed
 dependence has the predicted sign but is weaker than the model implies.
+
+\item \textbf{The Epps prediction in the data} (Section~\ref{sec:eppsdata}).
+The attenuation of correlations implied by asynchronous sampling can be
+computed exactly from trade timestamps. Its median across pairs reaches
+\eppsCryEtaHalfHour{} at thirty minutes on Binance and \eppsHosEtaTenMin{} at
+ten minutes on HOSE, where the stable model at index one half with loadings
+up to two gives at most
+\eppsCryModelHalfHour{} and \eppsHosModelTenMin, and \eppsHosShareAboveCeilTenMin{}
+of HOSE pairs exceed the largest long-horizon limit found in our simulations.
+In simulated markets with a common shock, at some horizon the observed median
+in each market lies above at least \eppsCsMinPct{} of the simulated medians for
+every index and loading we tried; the closest fits need a large loading, which
+at index one half makes co-trading even stronger than the data allow, and
+indices near one fit short horizons but not long ones. This evidence needs no tail estimate, although it concerns
+the indices and loadings we simulated. On the
+most correlated Binance pairs, staleness accounts for a large part of the Epps
+effect between five minutes and ten seconds.
 \end{arabiclist}
 
 \subsection{Interpretation}
@@ -285,8 +303,9 @@ Proposition~\ref{prop:finitemean} contrast stable clocks, for which it
 persists, with finite-mean clocks, for which it vanishes. Because the efficient
 correlation is not observed, only the shape of the attenuation in $(t,\Delta)$
 can be confronted with data, under the maintained hypothesis of a single
-efficient price; this offers a route to $\alpha<1$ through correlations rather
-than tail estimation, which we leave to future work. Results that use exact
+efficient price; Section~\ref{sec:eppsdata} carries out this test from trade
+timestamps, without any tail estimate, and finds attenuation much weaker than the
+stable clocks we simulated produce. Results that use exact
 self-similarity -- the Beta marginal law, the $t$-free mixing measure and the
 differential identity -- require $\alpha<1$ and fail when durations have a
 finite mean.
@@ -1106,7 +1125,7 @@ negligible. The duration data of Section~\ref{sec:empirics}, one day per
 market, suggest a finite mean; Proposition~\ref{prop:finitemean} says what
 that implies for correlations: the classical Epps effect, which disappears at
 long horizons, rather than the persistent attenuation of
-Theorem~\ref{thm:etainf}.
+Theorem~\ref{thm:etainf}. Section~\ref{sec:eppsdata} tests this directly.
 
 \subsection{Numerical verification}
 
@@ -1461,6 +1480,160 @@ too high. Recovering a usable estimate of $a_j$ needs the finite-mean clock of
 Section~\ref{sec:discussion}, whose burstiness is controlled by the tempering
 rate; we state that as part of Question~\ref{q:tempered}.
 
+\subsection{Testing the Epps prediction}\label{sec:eppsdata}
+
+Section~\ref{sec:async} gives a second route to the tail assumption, one that
+does not require estimating a tail. Under the asynchronous specification
+\eqref{eq:async} with a Brownian efficient price, conditional on the trade
+times the covariance of two assets over a grid of non-overlapping intervals
+$[g_k,g_k+\Delta]$, $k=1,\dots,K$, relative to the geometric mean of their
+variances, is the efficient correlation multiplied by
+\begin{equation}
+\hat\eta_{ih}(\Delta) := \frac{\sum_k |I^k_i\cap I^k_h|}
+{\sqrt{\sum_k|I^k_i|\,\sum_k|I^k_h|}},
+\qquad I^k_j := \big(H_j(g_k),H_j(g_k+\Delta)\big],
+\label{eq:etahat}
+\end{equation}
+the sample counterpart of the ratio in the proof of
+Proposition~\ref{prop:finitemean}. It depends on the trade timestamps alone,
+not on prices, so it can be computed exactly from the data without assuming
+any law for the clocks. It is a statistic of a single path: under the model it
+is random, and its law, not only its mean, is the object to compare with the
+data. The stable model and finite-mean clocks make different predictions for
+it. Under finite-mean clocks, $\hat\eta_{ih}$ approaches one once $\Delta$ is
+large compared with the inter-trade gaps. Under the stable model its mean is
+close to the pooled model value, the average of $\eta(\Delta/t_k)$ over the
+intervals, with $t_k$ the time since the clocks started; since $\eta$ is
+increasing in $x=\Delta/t$ in all cases computed in Section~\ref{sec:async},
+this value is below $\eta^\infty$. Across the indices $\alpha\le0.7$ and
+loadings $a\le1$ simulated in Section~\ref{sec:async} (and $a\le2$ at
+$\alpha=1/2$), $\eta^\infty$ never exceeds \eppsCeiling. This is not a bound
+over the whole stable family: $\eta^\infty\to1$ as $\alpha\to1$ or as the
+loading grows, and we return to this below.
+
+We place the clock origin at the start of continuous trading for HOSE (09:15)
+and at 00:00 UTC for Binance, where trading is continuous and the origin is
+arbitrary. Because $\eta$ increases with $\Delta/t$, the latest admissible
+origin gives the model its largest values; moving the Binance origin earlier
+only lowers them. The interval starting at the origin, where neither asset has
+yet traded, is excluded from the data, as are HOSE opening-auction prints. The
+model values in Table~\ref{tab:eppsdata} include it at the value $\eta^\infty$,
+which again favours the model. We evaluate the model at $\alpha=1/2$ with
+loadings $a=0$ and $a=2$. HOSE timestamps are recorded to the second, and
+\eppsTieShareHos{} of consecutive HOSE trades (median across symbols) share a
+timestamp; Binance records milliseconds. Rounding moves each endpoint by under a
+second, so it changes $\hat\eta$ by an amount of order $2\,\mathrm{s}/\Delta$:
+a few per cent at one minute and less beyond. The comparisons below use
+$\Delta\ge60$ s.
+
+\begin{table}[t]
+\tbl{Timestamp-implied attenuation \eqref{eq:etahat} against the stable model.
+Medians and interquartile ranges across all asset pairs; model values are the
+pooled $\eta(\Delta/t_k)$ at $\alpha=1/2$, including the interval that starts
+at the clock origin; $K$ is the median number of intervals per pair.}
+{\small\input{tab_eppsdata}}
+\label{tab:eppsdata}
+\end{table}
+
+\begin{figure}[t]
+\centerline{\includegraphics[width=5in]{fig_epps_data}}
+\vspace*{6pt}
+\caption{(a), (b) Timestamp-implied attenuation $\hat\eta(\Delta)$ across asset
+pairs (median and interquartile band) against the pooled stable-model value at
+$\alpha=1/2$ with loadings $0$ and $2$, and against the largest long-horizon
+limit found in the simulations of Section~\ref{sec:async} (dotted). (c) The
+\eppsShapeNPairs{} Binance pairs with five-minute realized correlation above
+$0.2$: median realized correlation and median $\hat\eta$, each relative to its
+value at $\Delta=300$ s.}
+\label{fig:eppsdata}
+\alttext{Panels (a) and (b): data curves rising towards one, far above two low
+model curves and crossing the dotted line at long horizons. Panel (c): two
+increasing curves close to each other.}
+\end{figure}
+
+Table~\ref{tab:eppsdata} and Figure~\ref{fig:eppsdata} give the result. In
+both markets $\hat\eta$ rises towards one: the median is \eppsCryEtaHalfHour{}
+at thirty minutes on Binance and \eppsHosEtaTenMin{} at ten minutes on HOSE,
+where the pooled model value is at most \eppsCryModelHalfHour{} and
+\eppsHosModelTenMin. At those horizons \eppsHosShareAboveCeilTenMin{} of HOSE
+pairs and \eppsCryShareAboveCeilHalfHour{} of Binance pairs lie above
+\eppsCeiling. At one minute the median is \eppsCryEtaOneMin{} against
+\eppsCryModelOneMin{} on Binance and \eppsHosEtaOneMin{} against
+\eppsHosModelOneMin{} on HOSE. The model values are small because its
+staleness grows with the age of the clock, which at intraday horizons is hours
+(Proposition~\ref{prop:asyncrep}); moving the Binance origin twelve hours
+earlier lowers the one-minute value further, to \eppsCryModelTwelveHOneMin.
+In the data the horizon at which $\hat\eta$ approaches one is set by the trade
+gaps, as in Proposition~\ref{prop:finitemean}.
+
+These comparisons use the model's mean, while $\hat\eta$ is a single draw, and
+with a common shock the draws are widely dispersed: at $\alpha=1/2$, $a=1$ a
+single pair reaches the observed ten-minute HOSE median with probability
+\eppsPairHalfOneHosTenMinP. The cross-section is what the data add. All pairs of
+a market share one day and, in the model, one common shock, so the right null
+distribution is that of the median over pairs in one simulated market. We
+simulate \eppsCsMarkets{} markets of $21$ (Binance) and $32$ (HOSE) assets
+jointly for each of \eppsCsNConfigs{} configurations, $\alpha\in\{0.5,0.7,0.9\}$
+and $a\in\{0,1,2,5\}$, on the observed grids, with the same exclusion of the
+first interval. Table~\ref{tab:eppscs} counts the simulated markets whose median
+$\hat\eta$ is at least the observed one. In \eppsCsNTight{} of the
+\eppsCsNConfigs{} configurations the count is at most $2$ of \eppsCsMarkets{}
+at some horizon in each market. The exceptions are the loading $a=5$ at
+$\alpha=1/2$ and at $\alpha=0.9$, and $\alpha=0.9$, $a=2$ on HOSE; even there,
+in each market, the observed median exceeds at least \eppsCsMinPct{} of the
+simulated medians at some horizon. Large loadings do not help the model
+elsewhere: at $\alpha=1/2$ its co-trading odds ratio of
+Section~\ref{sec:jointstale} already exceeds the data at $a=0$
+(\benchNullLo--\benchNullHi{} against medians of \jsCryMH{} and \jsHosMH) and
+rises to about $3$ at $a=4$, the largest loading simulated there. Indices near one match short
+horizons but not long ones: at $\alpha=0.9$, $a=2$ the count is
+\eppsCsNineTwoHosThirtyS{} at thirty seconds on HOSE and
+\eppsCsNineTwoCryOneMin{} at one minute on Binance, but \eppsCsNineTwoHosTenMin{}
+at ten minutes and \eppsCsNineTwoCryHalfHour{} at thirty minutes. The observed
+attenuation approaches one faster in $\Delta$ than any simulated stable
+configuration. This evidence needs no tail estimate, but it concerns the
+indices and loadings we simulated; at $\alpha=0.9$ the truncated series carries a
+large compensating drift, so those rows are the least accurate.
+
+\begin{table}[t]
+\tbl{Cross-sectional test of the stable model: number of \eppsCsMarkets{}
+simulated markets ($21$ Binance assets, $32$ HOSE assets, common index
+$\alpha$ and loading $a$) whose median $\hat\eta$ over pairs is at least the
+observed median.}
+{\small\input{tab_eppscs}}
+\label{tab:eppscs}
+\end{table}
+
+The ageing effect has the predicted sign but not the predicted size. On HOSE,
+at $\Delta=30$ s, the median $\hat\eta$ falls from \eppsAgeEarlyThirtyS{} in
+the first half of the session to \eppsAgeLateThirtyS{} in the second; the
+median pairwise change is \eppsAgeDiffThirtyS, and it is negative for
+\eppsAgeNNeg{} of \eppsHosNPairs{} pairs (sign-test $p$-value \eppsAgeSignP,
+which overstates the evidence because pairs share symbols). The stable model at
+$a=1$ predicts a fall from \eppsAgeModelEarlyThirtyS{} to
+\eppsAgeModelLateThirtyS. Across $\Delta=10$, $30$ and $60$ s the data fall by
+\eppsAgeRelDataLo--\eppsAgeRelDataHi{} of their early level and the model by
+\eppsAgeRelModelLo--\eppsAgeRelModelHi, and the model's absolute fall is
+larger at all three horizons. One session cannot separate ageing from other
+intraday changes in trading, and the change in activity between the halves
+differs across symbols, so we report this as an observation only.
+
+Finally, how much of the Epps effect does staleness account for? For the
+\eppsShapeNPairs{} Binance pairs whose five-minute realized correlation exceeds
+$0.2$ (they involve \eppsShapeNSymbols{} symbols), Figure~\ref{fig:eppsdata}(c)
+compares the realized correlation and $\hat\eta$, each relative to its value at
+five minutes. The two move together (Spearman \eppsShapeSpearman{} across pairs
+and horizons; \eppsShapeSpearmanAll{} over all pairs without the threshold, for
+which realized correlations are small and noisy). The median ratio of the
+realized to the staleness-implied relative decline is \eppsShapeRatioOneMin{}
+at one minute and \eppsShapeRatioTenS{} at ten seconds, so in these pairs
+asynchronous sampling accounts for a large part of the fall in correlation
+between five minutes and ten seconds; the rest has other sources, which we do
+not identify. At one second the ratio is \eppsShapeRatioOneS: realized
+correlation falls less than $\hat\eta$, where simultaneous prints and price
+discreteness matter. The pairs are few, share symbols and are selected on their
+correlation, so this is indicative only.
+
 \subsection{Summary}
 
 \begin{arabiclist}
@@ -1480,6 +1653,12 @@ markets.
 component trade and freeze together -- does hold in sign and survives the
 diurnal control, but the observed dependence is weaker than an $\alpha$-stable
 clock generates with no common shock at all.
+\item The staleness-implied attenuation of correlations, computed from trade
+timestamps alone, approaches one at horizons of minutes; at ten to thirty
+minutes it exceeds, for most pairs, every long-horizon limit found in our
+simulations of stable clocks, and its cross-sectional median lies in the upper
+tail of every simulated stable configuration. This is consistent with
+finite-mean clocks.
 \end{arabiclist}
 
 We therefore find no empirical anchor for the inverse-stable-subordinator
@@ -1648,7 +1827,11 @@ infinite-mean.
 We also tested the one prediction that does not rest on the tail index --
 that assets sharing a clock component trade together. It holds in sign, and
 survives stratifying out the diurnal cycle, but it is weaker in the data than
-the model produces with the common shock switched off entirely.
+the model produces with the common shock switched off entirely. Finally, the
+attenuation of correlations implied by the observed trade times approaches one
+within minutes, as for finite-mean clocks; at ten to thirty minutes it lies,
+for most pairs, above every long-horizon limit found in our simulations of
+stable clocks.
 
 The constructive reading is that staleness in modern electronic markets is a
 scale effect rather than a tail effect, and that a tempered stable clock with a

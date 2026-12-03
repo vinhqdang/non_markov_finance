@@ -34,6 +34,8 @@ empirics:
 	$(RUN) exp11_hose_durations.py
 	$(RUN) exp12_joint_staleness.py
 	$(RUN) exp13_loading_benchmark.py
+	$(RUN) exp15_epps_empirical.py
+	$(RUN) exp16_epps_pathwise.py
 
 paper:
 	$(RUN) make_tables.py

@@ -313,11 +313,72 @@ def fig_epps():
     _save(fig, "fig_epps")
 
 
+def fig_epps_data():
+    d = _load("exp15_epps_empirical")
+    if not d:
+        return
+    cry, hos = d["crypto"], d["hose"]
+    sh = cry["shape"]
+    fig, ax = plt.subplots(1, 3, figsize=(W, 2.45))
+    handles = None
+    panels = ((ax[0], cry, "(a) Binance (crypto)", [1, 10, 60, 300, 1800]),
+              (ax[1], hos, "(b) HOSE", [5, 10, 60, 600]))
+    for axis, res, title, ticks in panels:
+        S = res["summary"]
+        x = np.array([s["delta"] for s in S], float)
+        med = np.array([s["eta_median"] for s in S])
+        lo = np.array([s["eta_q25"] for s in S])
+        hi = np.array([s["eta_q75"] for s in S])
+        band = axis.fill_between(x, lo, hi, color="0.85", lw=0)
+        m_med, = axis.plot(x, med, "-o", color="k", ms=2.6, lw=0.9)
+        m0, = axis.plot(x, [s["model"]["0.0"] for s in S], "--", color="0.55", lw=0.9)
+        m2, = axis.plot(x, [s["model"]["2.0"] for s in S], "--", color="0.15", lw=0.9,
+                        marker="^", ms=2.4)
+        cl = axis.axhline(d["ceiling"], color="0.3", ls=":", lw=0.9)
+        axis.axhline(1.0, color="k", ls="-", lw=0.6)
+        axis.set_xscale("log")
+        axis.set_xticks(ticks)
+        axis.set_xticklabels([f"{t:g}" for t in ticks])
+        axis.minorticks_off()
+        axis.set_xlabel(r"$\Delta$ (s)")
+        axis.set_ylim(0.0, 1.05)
+        axis.grid(True, alpha=0.6)
+        axis.set_title(title, loc="left")
+        if handles is None:
+            handles = [band, m_med, m0, m2, cl]
+            labels = ["IQR across pairs", r"median $\hat\eta$",
+                      r"model $a=0$", r"model $a=2$", "generous ceiling"]
+    ax[0].set_ylabel(r"$\hat\eta(\Delta)$")
+    fig.legend(handles, labels, loc="lower center", ncol=5, frameon=False,
+               bbox_to_anchor=(0.5, -0.01), handlelength=2.2, columnspacing=1.0)
+
+    xc = np.array(sh["delta"], float)
+    axc = ax[2]
+    axc.plot(xc, sh["R_rho_median"], "-o", color="k", ms=2.6, lw=0.9,
+             label=r"$R_\rho$")
+    axc.plot(xc, sh["R_eta_median"], "--s", color="0.45", ms=2.4, lw=0.9,
+             mfc="w", label=r"$R_\eta$")
+    axc.axhline(1.0, color="0.5", lw=0.6)
+    axc.set_xscale("log")
+    ticks = [1, 10, 60, 300, 1800]
+    axc.set_xticks(ticks)
+    axc.set_xticklabels([f"{t:g}" for t in ticks])
+    axc.minorticks_off()
+    axc.set_xlabel(r"$\Delta$ (s)")
+    axc.set_ylabel(r"ratio to $\Delta=300$ s")
+    axc.set_ylim(0.0, 1.45)
+    axc.grid(True, alpha=0.6)
+    axc.legend(frameon=False, loc="upper left", ncol=1)
+    axc.set_title(rf"(c) Epps shape, $n={sh['n_pairs']}$ pairs", loc="left")
+    fig.tight_layout(pad=0.3, rect=(0, 0.1, 1, 1))
+    _save(fig, "fig_epps_data")
+
+
 def main():
     print("generating figures ...")
     for f in (fig_simulator, fig_atom, fig_potential, fig_correlation,
               fig_event_definition, fig_cross_section, fig_deseason,
-              fig_epps):
+              fig_epps, fig_epps_data):
         try:
             f()
         except Exception as exc:                                   # noqa: BLE001

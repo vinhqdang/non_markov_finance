@@ -527,9 +527,124 @@ def do_exp14():
     (PAPER / "tab_async.tex").write_text("\n".join(lines))
 
 
+def do_exp15():
+    d = load("exp15_epps_empirical")
+    if not d:
+        return
+    cry, hos, age = d["crypto"], d["hose"], d["hose_ageing"]
+    S = {"cry": {s["delta"]: s for s in cry["summary"]},
+         "hos": {s["delta"]: s for s in hos["summary"]}}
+    sh = cry["shape"]
+    pct = lambda x: f"{100 * x:.0f}\\%"                          # noqa: E731
+
+    mac("eppsCeiling", f"{d['ceiling']:.3f}")
+    mac("eppsCryNPairs", si(len(cry["pairs"])))
+    mac("eppsHosNPairs", si(len(hos["pairs"])))
+    mac("eppsCryEtaOneS", f"{S['cry'][1]['eta_median']:.3f}")
+    mac("eppsCryEtaOneMin", f"{S['cry'][60]['eta_median']:.3f}")
+    mac("eppsCryEtaFiveMin", f"{S['cry'][300]['eta_median']:.3f}")
+    mac("eppsCryModelOneMin", f"{S['cry'][60]['model']['2.0']:.3f}")
+    mac("eppsCryModelZeroOneMin", f"{S['cry'][60]['model']['0.0']:.3f}")
+    mac("eppsCryModelTwelveHOneMin", f"{S['cry'][60]['model_12h']['2.0']:.3f}")
+    mac("eppsCryShareAboveCeilOneMin", pct(S["cry"][60]["share_above_ceiling"]))
+    mac("eppsHosEtaTenS", f"{S['hos'][10]['eta_median']:.3f}")
+    mac("eppsHosEtaOneMin", f"{S['hos'][60]['eta_median']:.3f}")
+    mac("eppsHosEtaFiveMin", f"{S['hos'][300]['eta_median']:.3f}")
+    mac("eppsHosModelOneMin", f"{S['hos'][60]['model']['2.0']:.3f}")
+    mac("eppsHosModelZeroOneMin", f"{S['hos'][60]['model']['0.0']:.3f}")
+    mac("eppsHosShareAboveCeilOneMin", pct(S["hos"][60]["share_above_ceiling"]))
+    mac("eppsShapeNPairs", si(sh["n_pairs"]))
+    syms = {x for pr in sh["pairs"] for x in (pr if isinstance(pr, (list, tuple)) else pr.split("-"))}
+    mac("eppsShapeNSymbols", si(len(syms)))
+    ties = [v["tie_share"] for v in d["data_notes"]["hose"].values()]
+    mac("eppsTieShareHos", pct(float(np.median(ties))))
+    mac("eppsShapeSpearman", f"{sh['spearman']:.2f}")
+    mac("eppsShapeSpearmanAll", f"{sh['spearman_all_pairs']:.2f}")
+    mac("eppsShapeRatioOneS", f"{sh['ratio_median']['1']:.2f}")
+    mac("eppsShapeRatioTenS", f"{sh['ratio_median']['10']:.2f}")
+    mac("eppsShapeRatioOneMin", f"{sh['ratio_median']['60']:.2f}")
+    mac("eppsAgeDiffThirtyS", f"{age['30']['diff_median']:+.3f}")
+    mac("eppsAgeSignP", sci(age["30"]["sign_p"]))
+    mac("eppsAgeModelDiffThirtyS", f"{age['30']['model_a1_diff']:+.3f}")
+    mac("eppsHosShareAboveCeilTenMin", pct(S["hos"][600]["share_above_ceiling"]))
+    mac("eppsCryShareAboveCeilHalfHour", pct(S["cry"][1800]["share_above_ceiling"]))
+    mac("eppsAgeEarlyThirtyS", f"{age['30']['eta_early_median']:.3f}")
+    mac("eppsAgeLateThirtyS", f"{age['30']['eta_late_median']:.3f}")
+    mac("eppsAgeNPos", str(age['30']['n_positive']))
+    mac("eppsAgeNNeg", str(age['30']['n_nonzero'] - age['30']['n_positive']))
+    rel_d = [1 - age[k]['eta_late_median'] / age[k]['eta_early_median'] for k in ('10', '30', '60')]
+    rel_m = [1 - age[k]['model_a1_late'] / age[k]['model_a1_early'] for k in ('10', '30', '60')]
+    mac("eppsAgeRelDataLo", pct(min(rel_d)))
+    mac("eppsAgeRelDataHi", pct(max(rel_d)))
+    mac("eppsAgeRelModelLo", pct(min(rel_m)))
+    mac("eppsAgeRelModelHi", pct(max(rel_m)))
+    mac("eppsAgeModelEarlyThirtyS", f"{age['30']['model_a1_early']:.3f}")
+    mac("eppsAgeModelLateThirtyS", f"{age['30']['model_a1_late']:.3f}")
+    mac("eppsCryEtaHalfHour", f"{S['cry'][1800]['eta_median']:.3f}")
+    mac("eppsHosEtaTenMin", f"{S['hos'][600]['eta_median']:.3f}")
+    mac("eppsCryModelHalfHour", f"{S['cry'][1800]['model']['2.0']:.3f}")
+    mac("eppsHosModelTenMin", f"{S['hos'][600]['model']['2.0']:.3f}")
+
+    def cell(s):
+        return (f"{s['eta_median']:.3f} [{s['eta_q25']:.3f}, {s['eta_q75']:.3f}] & "
+                f"{s['model']['0.0']:.3f} & {s['model']['2.0']:.3f} & "
+                f"{s['n_int_median']:.0f}")
+
+    lines = [r"\begin{tabular}{@{}rcccc@{}}", r"\toprule",
+             r"$\Delta$ (s) & median $\hat\eta$ [IQR] & model $a=0$ & model $a=2$ & $K$ \\",
+             r"\colrule",
+             rf"\multicolumn{{5}}{{@{{}}l}}{{Binance, {len(cry['pairs'])} pairs}} \\"]
+    for s in cry["summary"]:
+        lines.append(f"{s['delta']} & {cell(s)} \\\\")
+    lines += [r"\colrule",
+              rf"\multicolumn{{5}}{{@{{}}l}}{{HOSE, {len(hos['pairs'])} pairs}} \\"]
+    for s in hos["summary"]:
+        lines.append(f"{s['delta']} & {cell(s)} \\\\")
+    lines += [r"\botrule", r"\end{tabular}"]
+    (PAPER / "tab_eppsdata.tex").write_text("\n".join(lines) + "\n")
+
+
+def do_exp16():
+    d = load("exp16_epps_pathwise")
+    if not d or "cross_section" not in d:
+        return
+    R = d["cross_section"]["results"]
+    tab, n_mk = {}, set()
+    for r in R:
+        n_mk.add(r["n_markets"])
+        for g in r["grids"]:
+            tab.setdefault((r["alpha"], r["a"]), {})[(r["market"], g["delta"])] = g["tail_count"]
+    assert len(n_mk) == 1
+    n_mk = n_mk.pop()
+    cols = [("crypto", 60), ("crypto", 300), ("crypto", 1800),
+            ("hose", 30), ("hose", 60), ("hose", 300), ("hose", 600)]
+    mins = {k: min(v[c] for c in cols) for k, v in tab.items()}
+    mac("eppsCsMarkets", si(n_mk))
+    mac("eppsCsNConfigs", si(len(tab)))
+    both = {k: max(min(v[c] for c in cols if c[0] == mk) for mk in ("crypto", "hose"))
+            for k, v in tab.items()}
+    mac("eppsCsNTight", si(sum(m <= 2 for m in both.values())))
+    mac("eppsCsMinPct", f"{100 * (1 - max(both.values()) / n_mk):.0f}\\%")
+    mac("eppsCsMinHalfFive", si(mins[(0.5, 5.0)]))
+    mac("eppsCsMinNineFive", si(mins[(0.9, 5.0)]))
+    mac("eppsCsNineTwoCryOneMin", si(tab[(0.9, 2.0)][("crypto", 60)]))
+    mac("eppsCsNineTwoCryHalfHour", si(tab[(0.9, 2.0)][("crypto", 1800)]))
+    mac("eppsCsNineTwoHosThirtyS", si(tab[(0.9, 2.0)][("hose", 30)]))
+    mac("eppsCsNineTwoHosTenMin", si(tab[(0.9, 2.0)][("hose", 600)]))
+    mac("eppsPairHalfOneHosTenMinP", f"{[g for c in d['configs'] if c['alpha'] == 0.5 and c['a'] == 1.0 for g in c['grids'] if g['market'] == 'hose' and g['delta'] == 600][0]['data']['tail_prob_ge_obs_median']:.2f}")
+
+    lines = [r"\begin{tabular}{@{}cc" + "r" * len(cols) + r"@{}}", r"\toprule",
+             r" & & \multicolumn{3}{c}{Binance, $\Delta$ (s)} & \multicolumn{4}{c}{HOSE, $\Delta$ (s)} \\",
+             r"$\alpha$ & $a$ & " + " & ".join(str(c[1]) for c in cols) + r" \\", r"\colrule"]
+    for (al, a) in sorted(tab):
+        lines.append(f"{al:g} & {a:g} & " + " & ".join(str(tab[(al, a)][c]) for c in cols) + r" \\")
+    lines += [r"\botrule", r"\end{tabular}"]
+    (PAPER / "tab_eppscs.tex").write_text("\n".join(lines) + "\n")
+
+
 def main():
     for f in (do_exp01, do_exp02, do_exp03, do_exp04, do_exp05, do_exp06,
-              do_exp12, do_exp13, do_exp14,
+              do_exp12, do_exp13, do_exp14, do_exp15, do_exp16,
               do_crypto, do_hose):
         try:
             f()
