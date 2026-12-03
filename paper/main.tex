@@ -7,12 +7,56 @@
 %% experiment scripts.  No number is typed by hand.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\documentclass{ws-ijtaf}
+\documentclass[11pt]{article}
 
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[round,authoryear]{natbib}
+\usepackage{enumitem}
+\usepackage{setspace}
 \usepackage{xcolor}
 \usepackage{tikz}
+\usepackage[font=small,labelfont=bf,labelsep=period,justification=justified]{caption}
+\usepackage{adjustbox}
+\usepackage{url}
 \usepackage[verbose,hypertexnames=false]{hyperref}
-\hypersetup{colorlinks=false,allbordercolors=blue,pdfborderstyle={/S/U/W 1}}
+\hypersetup{hidelinks}
+\setlength{\emergencystretch}{3em}
+
+\onehalfspacing
+\numberwithin{equation}{section}
+
+% Theorem-like environments: same names and [section] numbering as the
+% previous class; plain style for results, definition style for definitions
+% and questions, remark style for remarks.
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}{Corollary}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{assumption}{Assumption}[section]
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{question}{Question}[section]
+\newtheorem{example}{Example}[section]
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[section]
+
+% Compatibility macros for the previous class.
+\newcommand{\alttext}[1]{}
+\newcommand{\colrule}{\midrule}
+\newcommand{\botrule}{\bottomrule}
+% \tbl{caption}{body}: caption above the table, body centred; a table wider
+% than the text block is scaled down to fit (layout only).
+\long\def\tbl#1#2{\caption{#1}\par\centering{\footnotesize\adjustbox{max width=\linewidth}{#2}\par}}
+\newenvironment{tabnote}{%
+  \par\vskip6pt\noindent\footnotesize{\itshape Note}:\hskip5pt\ignorespaces}{\par}
+\newenvironment{arabiclist}{\begin{enumerate}[label=\arabic*.,leftmargin=2em]}{\end{enumerate}}
+\newenvironment{romanlist}{\begin{enumerate}[label=(\roman*)]}{\end{enumerate}}
+\newenvironment{alphlist}{\begin{enumerate}[label=(\alph*)]}{\end{enumerate}}
+\newenvironment{itemlist}{\begin{itemize}}{\end{itemize}}
 
 \graphicspath{{../figs/}{figs/}}
 
@@ -26,33 +70,17 @@
 \newcommand{\Fone}{{}_1F_1}
 \newcommand{\eqd}{\stackrel{d}{=}}
 \newcommand{\wto}{\Rightarrow}
-\providecommand{\qed}{\hfill\ensuremath{\square}}
 
 \begin{document}
 
-\markboth{Q.-V. Dang}{Coupled Staleness Clocks in Factor Models}
-
-%%%%%%%%%%%%%%%%%%%%% Publisher's Area please ignore %%%%%%%%%%%%%%%
-\catchline{}{}{}{}{}
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-\title{COUPLED STALENESS CLOCKS IN FACTOR MODELS:\\
-MULTIVARIATE INVERSE SUBORDINATION\\
-AND ITS EMPIRICAL BOUNDARY}
-
-\author{QUANG-VINH DANG}
-
-\address{British University Vietnam, Ecopark Campus\\
+\title{Coupled Staleness Clocks in Factor Models: Multivariate Inverse Subordination and Its Empirical Boundary}
+\author{Quang-Vinh Dang\\
+British University Vietnam, Ecopark Campus\\
 Hung Yen, Vietnam\\
-\email{vinh.dq4@buv.edu.vn}}
+\texttt{vinh.dq4@buv.edu.vn}}
+\date{}
 
 \maketitle
-
-\begin{history}
-\received{(Day Month Year)}
-\revised{(Day Month Year)}
-\accepted{(Day Month Year)}
-\end{history}
 
 \begin{abstract}
 We study a multi-asset factor model where each latent Markov factor is
@@ -75,10 +103,12 @@ tends to one. Co-trading dependence holds in sign but
 is weaker than predicted.
 \end{abstract}
 
-\keywords{Price staleness; inverse subordinator; undershoot; Epps effect;
-nonsynchronous trading; inter-trade durations.}
+\noindent\textbf{Keywords:} Price staleness; inverse subordinator; undershoot; Epps effect;
+nonsynchronous trading; inter-trade durations.
 
-\ccode{Mathematics Subject Classification 2020: 60G51, 60G52, 91G70}
+\noindent\textbf{JEL classification:} C41, C46, C58, G14
+
+\noindent\textbf{MSC 2020:} 60G51, 60G52, 91G70
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Introduction}
@@ -1951,9 +1981,12 @@ $V_i\wedge V_h>0$ almost surely. \qed
 
 Let $m_j=\E S_j(1)\in(0,\infty)$ and $A_j(T):=T-H_j(T)$. The jump of $S_j$
 that straddles $T$ is no larger than the largest jump of $S_j$ on
-$[0,L_j(T)]$. Since $\sum_{n\ge1}\PP[\text{$S_j$ has a jump larger than
-$\delta n$ on $[n,n+1]$}]\le\sum_n\bar\Pi_j(\delta n)<\infty$ for every
-$\delta>0$ when $m_j<\infty$, Borel--Cantelli gives that the largest jump on
+$[0,L_j(T)]$. For every $\delta>0$, when $m_j<\infty$,
+\[
+\sum_{n\ge1}\PP\big[\text{$S_j$ has a jump larger than $\delta n$ on $[n,n+1]$}\big]
+\le\sum_{n\ge1}\bar\Pi_j(\delta n)<\infty,
+\]
+so Borel--Cantelli gives that the largest jump on
 $[0,v]$ is $o(v)$ almost surely, and $L_j(T)/T\to1/m_j$ almost surely by the
 strong law for subordinators. Hence $A_j(T)/T\to0$ almost surely, and, being
 bounded by one, in mean. Now
@@ -2282,7 +2315,9 @@ variation is below a relative tolerance of $10^{-4}$.
 
 \emph{Hill.} For order statistics $\tau_{(1)}\ge\dots\ge\tau_{(n)}$ the Hill
 estimator at threshold $k$ is
-$\hat\alpha_k = (k^{-1}\sum_{i\le k}\log(\tau_{(i)}/\tau_{(k+1)}))^{-1}$
+\[
+\hat\alpha_k = \Big(k^{-1}\sum_{i\le k}\log\big(\tau_{(i)}/\tau_{(k+1)}\big)\Big)^{-1}
+\]
 \citep{hil75}. We report the value at the flattest window of the Hill plot,
 chosen as the run of nine consecutive $k$ minimizing the standard deviation of
 $\hat\alpha_k$, which removes the arbitrary single-threshold choice. Zero
@@ -2328,11 +2363,19 @@ history. The two limitations we regard as material are stated in the text: the
 HOSE session is short, and its one-second timestamp resolution caps the finest
 event definition available in that market.
 
-\section*{Acknowledgments}
+\section*{Disclosure statement}
 
-\section*{ORCID}
+The author reports there are no competing interests to declare.
 
-\noindent Quang-Vinh Dang -- \url{https://orcid.org/0000-0002-3877-8024}
+\section*{Funding}
+
+This research received no specific grant from any funding agency.
+
+\section*{Data availability statement}
+
+The trade data samples, the code and the generated results that support the
+findings of this study are openly available at
+\url{https://github.com/vinhqdang/non_markov_finance}.
 
 \begin{thebibliography}{99}
 
