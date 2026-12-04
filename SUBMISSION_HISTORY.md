@@ -6,7 +6,7 @@ Subordination and Its Empirical Boundary*
 | # | Journal | Date | Outcome | Notes |
 |---|---------|------|---------|-------|
 | 1 | International Journal of Theoretical and Applied Finance (IJTAF) | before 2026-12 | Rejected | Reviewer comments: H is not a devil's staircase; missing citations (Beghin-Macci-Ricciuti, Jacquier-Torricelli); introduction uninformative; some statements inaccurate or vague; concern about the publisher's AI policy. |
-| 2 | Applied Mathematical Finance (Taylor & Francis) | 2026-12-03 | Submitted, under review | ScholarOne; single-anonymous review. No submission or publication fee. |
+| 2 | Applied Mathematical Finance (Taylor & Francis) | 2026-12-03 | Desk rejected 2026-12-04 | Editorial assessment, no external review: the paper "does not make a sufficient contribution to mathematical finance to justify review in the journal". ScholarOne; no submission fee. |
 
 ## Changes made between submissions 1 and 2
 
@@ -24,6 +24,15 @@ Subordination and Its Empirical Boundary*
 - `paper/submission_amf/manuscript_anonymous.pdf` - Manuscript, anonymous.
 - `paper/main.pdf` - Manuscript, with author details.
 - `paper/submission_amf/cover_letter.pdf` - cover letter.
+
+## Reading of the two rejections
+
+Both rejections came from mathematical-finance venues. The paper combines a
+probabilistic model (joint law of undershoots, potential measure) with an
+empirical test; neither half has so far been judged strong enough alone for a
+mathematical-finance journal. Options under consideration: split into a
+probability paper and an econometrics paper on the timestamp-implied
+attenuation, or place the whole paper in a general finance-econometrics journal.
 
 ## Journals considered and not used
 
